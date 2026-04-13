@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Los Pollos Hermanos — Pattaya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fredoka:wght@500;600&family=Lora:wght@500;600&family=Open+Sans:wght@400;600;700&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Open Sans',sans-serif;background:#FFD600;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+        .lang-bar{width:100%;background:transparent;position:sticky;top:0;z-index:100;height:60px;display:block}
+        .rope-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+        .flags-row{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-start;gap:12px;padding:0 16px;z-index:2}
+        .flag-btn{cursor:pointer;text-decoration:none;transition:transform .15s;border:none;background:none;padding:0;position:relative;flex-shrink:0}
+        .flag-btn:nth-child(1){margin-top:6px}
+        .flag-btn:nth-child(2){margin-top:14px}
+        .flag-btn:nth-child(3){margin-top:18px}
+        .flag-btn:nth-child(4){margin-top:14px}
+        .flag-btn:nth-child(5){margin-top:6px}
+        .flag-btn:hover{transform:scale(1.12)}
+        .flag-btn.active{transform:scale(1.15)}
+        .flag-banner{width:46px;height:34px;border-radius:2px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.3);border:1.5px solid rgba(0,0,0,0.12)}
+        .flag-btn.active .flag-banner{border-color:#C62828;box-shadow:0 0 8px rgba(198,40,40,0.6),0 3px 8px rgba(0,0,0,0.3)}
+        .flag-banner svg{width:100%;height:100%;display:block}
+        .flag-btn::before{content:'';position:absolute;top:-8px;left:50%;width:1.5px;height:8px;background:#5D4037;transform:translateX(-50%)}
+        .flag-btn.active::after{content:'';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:6px;height:6px;background:#C62828;border-radius:50%}
+        .flag-tooltip{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%) scale(0.8);background:#5D4037;color:#FFD600;font-family:'Righteous',sans-serif;font-size:0.55rem;letter-spacing:0.5px;padding:2px 6px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .15s,transform .15s;pointer-events:none;z-index:10}
+        .flag-tooltip::before{content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:4px solid #5D4037}
+        .flag-btn:hover .flag-tooltip{opacity:1;transform:translateX(-50%) scale(1)}
+        .hero{width:100%;display:flex;flex-direction:column;align-items:center;padding:10px 20px 20px}
+        .logo-container{width:160px;height:160px;border-radius:50%;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.2),0 0 0 4px #C62828;margin-bottom:14px;animation:logoIn .6s ease-out}
+        @keyframes logoIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+        .logo-container img{width:100%;height:100%;object-fit:cover}
+        .restaurant-name{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:#C62828;text-shadow:1px 1px 0 rgba(0,0,0,0.1);letter-spacing:3px;text-align:center}
+        .tagline{font-size:0.85rem;color:#5D4037;font-weight:600;margin-top:2px;letter-spacing:1px}
+        /* ORDER BUTTONS - Tex-Mex Style */
+        .order-section{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:14px;z-index:2;position:relative;width:100%;max-width:320px}
+        .aztec-divider{width:90%;text-align:center;font-size:0.55rem;color:#C62828;letter-spacing:4px}
+        .btn-menu-hero{
+            position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+            width:100%;padding:18px 24px;
+            background:linear-gradient(180deg,#D32F2F,#B71C1C);
+            border:3px solid #FFD600;border-radius:8px;outline:3px solid #C62828;
+            font-family:'Righteous',sans-serif;font-size:1.2rem;letter-spacing:2px;
+            color:#FFD600;text-decoration:none;text-transform:uppercase;
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:all .2s;
+        }
+        .btn-menu-hero::before{
+            content:'▲ ▼ ▲ ▼ ▲ ▼ ▲ ▼ ▲ ▼ ▲ ▼ ▲';
+            position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+            font-size:0.5rem;color:#FFD600;letter-spacing:2px;
+            background:#C62828;padding:2px 12px;border-radius:4px;
+        }
+        .btn-menu-hero:active{transform:scale(.97)}
+        .btn-menu-hero svg{width:22px;height:22px;fill:#FFD600}
+        .btn-grab{
+            display:flex;align-items:center;justify-content:center;gap:12px;
+            width:100%;padding:12px 20px;
+            background:#FFFDE7;border:2px solid #E65100;border-radius:8px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.15);
+            text-decoration:none;transition:all .2s;
+        }
+        .btn-grab:active{transform:scale(.97)}
+        .btn-grab .logo-img{height:26px;width:auto}
+        .btn-grab span{font-family:'Righteous',sans-serif;font-size:0.85rem;color:#E65100}
+        .neon-order{font-family:'Righteous',sans-serif;font-size:0.95rem;color:#FF6D00;text-shadow:0 0 7px #FF6D00,0 0 15px #FF6D00,0 0 30px #FF6D00,0 0 50px #FF6D0066;letter-spacing:1.5px;text-transform:uppercase;animation:neonPulseOrange 2s infinite}
+        @keyframes neonPulseOrange{0%,100%{text-shadow:0 0 7px #FF6D00,0 0 15px #FF6D00,0 0 30px #FF6D00,0 0 50px #FF6D0066}50%{text-shadow:0 0 4px #FF6D00,0 0 8px #FF6D00,0 0 15px #FF6D0088}}
+        /* CONTENT */
+        .content{width:100%;max-width:420px;padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px}
+        .section-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#C62828;text-align:center;letter-spacing:2px;margin-bottom:2px}
+        /* REVIEW SECTION */
+        .review-phrase{text-align:center;font-family:'Fredoka',sans-serif;font-weight:500;font-size:0.85rem;color:#5D4037;line-height:1.5;margin-bottom:6px}
+        .review-card{width:100%;background:linear-gradient(180deg,#B71C1C,#8B1A1A);border-radius:16px;padding:24px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.25)}
+        .review-card::before{content:'◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆';position:absolute;top:0;left:0;right:0;font-size:0.35rem;letter-spacing:2px;color:rgba(255,214,0,0.25);padding:4px 0;text-align:center}
+        .review-card::after{content:'◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆';position:absolute;bottom:0;left:0;right:0;font-size:0.35rem;letter-spacing:2px;color:rgba(255,214,0,0.25);padding:4px 0;text-align:center}
+        .review-badge{display:inline-block;background:#FFD600;color:#B71C1C;font-family:'Bebas Neue',sans-serif;font-size:2.4rem;padding:4px 24px;border-radius:10px;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,0.2)}
+        .review-title{font-family:'Righteous',sans-serif;font-size:1rem;color:#FFD600;letter-spacing:1.5px;margin-bottom:10px;text-transform:uppercase}
+        .review-text{font-family:'Lora',serif;font-weight:500;font-size:0.85rem;letter-spacing:0.2px;color:rgba(255,255,255,0.9);line-height:1.6;margin-bottom:6px;max-width:300px;margin-left:auto;margin-right:auto}
+        .review-note{font-family:'Open Sans',sans-serif;font-size:0.65rem;color:rgba(255,214,0,0.7);margin-bottom:16px;font-style:italic}
+        .review-cta{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding:14px 20px;background:#fff;border:2px solid #E65100;border-radius:12px;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,0.2);transition:transform .15s,box-shadow .15s;animation:glow 2s infinite}
+        .review-cta:hover{transform:scale(1.02);box-shadow:0 6px 20px rgba(0,0,0,0.35)}
+        .review-cta:active{transform:scale(.97)}
+        .cta-google{display:flex;flex-direction:column;align-items:center;gap:2px}
+        .cta-google-name{display:flex;align-items:center;gap:1px}
+        .cta-google .g-letter{font-family:'Open Sans',sans-serif;font-weight:800;font-size:1.3rem}
+        .g-blue{color:#4285F4}.g-red{color:#EA4335}.g-yellow{color:#FBBC05}.g-green{color:#34A853}
+        .cta-stars{color:#FBBC05;font-size:0.65rem;letter-spacing:2px}
+        .cta-sep{width:1.5px;height:32px;background:#ddd;margin:0 4px;display:inline-block}
+        .cta-label{font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.9rem;color:#C62828;letter-spacing:0.5px;text-transform:uppercase}
+        @keyframes glow{0%,100%{box-shadow:0 4px 15px rgba(0,0,0,0.2)}50%{box-shadow:0 4px 25px rgba(255,214,0,0.6)}}
+        .divider{display:flex;align-items:center;gap:12px;margin:6px 0}
+        .divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#C6282844,transparent)}
+        .divider span{color:#C62828;font-size:1.2rem}
+        /* FLOATING CONTACT */
+        .floating-contact{position:fixed;left:14px;top:70px;display:flex;flex-direction:column;gap:10px;z-index:200}
+        .floating-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.25);transition:transform .2s,box-shadow .2s}
+        .floating-btn:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(0,0,0,0.35)}
+        .floating-btn:active{transform:scale(0.95)}
+        .floating-btn svg{width:28px;height:28px;fill:#fff}
+        .floating-whatsapp{background:#25D366}
+        .floating-line{background:#00B900}
+        /* SOCIAL ICONS */
+        .social-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+        .social-icon{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .3s;box-shadow:0 3px 10px rgba(0,0,0,0.12)}
+        .social-icon:active{transform:scale(.92)}
+        .social-icon svg{width:30px;height:30px;fill:#fff}
+
+        .icon-instagram{background:linear-gradient(135deg,#833AB4,#E1306C,#F77737)}
+        .icon-facebook{background:linear-gradient(135deg,#1877F2,#0C5DC7)}
+        .icon-tiktok{background:#000}
+        .icon-line{background:linear-gradient(135deg,#00B900,#009900)}
+        /* ADDRESS & FOOTER */
+        .address-link{display:block;text-align:center;color:#5D4037;font-size:0.8rem;text-decoration:none;padding:8px 20px}
+        .address-link:hover{text-decoration:underline}
+        .address-link svg{vertical-align:middle;margin-right:4px}
+        .footer{text-align:center;padding:16px;color:#5D4037;font-size:0.72rem}
+    
+    
+        /* ========== LPH MENU MODAL V3 — INVERTED ========== */
+        body.lph-modal-open{overflow:hidden;position:fixed;width:100%;height:100%}
+        .lph-modal{position:fixed;inset:0;z-index:1000;display:none;opacity:0;transition:opacity .35s ease;background:rgba(30,0,0,0.7)}
+        .lph-modal.open{display:flex;opacity:1;flex-direction:column}
+        .lph-modal-box{margin:auto;width:100%;max-width:480px;height:100%;max-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;
+            background:linear-gradient(180deg,#B71C1C 0%,#8B1A1A 50%,#6B0F0F 100%)}
+        .lph-modal-box::before{content:'';position:absolute;inset:0;background-image:
+            radial-gradient(circle at 15% 10%,rgba(255,214,0,0.12) 0,transparent 40%),
+            radial-gradient(circle at 85% 90%,rgba(255,214,0,0.08) 0,transparent 45%),
+            repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,214,0,0.025) 40px,rgba(255,214,0,0.025) 42px);
+            pointer-events:none;z-index:0}
+
+        /* ===== HEADER (mimics .review-card style with aztec ornaments) ===== */
+        .lph-header{position:relative;z-index:5;padding:18px 18px 12px;
+            background:linear-gradient(180deg,#B71C1C,#8B1A1A);
+            box-shadow:0 6px 16px rgba(0,0,0,0.35);
+            flex-shrink:0}
+        /* header aztec removed */
+        .lph-header-banner{position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+            font-size:0.5rem;color:#FFD600;letter-spacing:2px;
+            background:#C62828;padding:2px 14px;border-radius:0 0 6px 6px;z-index:2;
+            font-family:'Open Sans',sans-serif}
+        .lph-progress{display:none}
+        .lph-progress-bar{flex:1;height:3px;background:rgba(255,214,0,0.22);border-radius:2px;overflow:hidden;position:relative}
+        /* ===== CATEGORY TAB BAR ===== */
+        .lph-tabs{display:flex;overflow-x:auto;overflow-y:hidden;gap:6px;padding:10px 12px 10px;margin:6px -18px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px dashed rgba(255,214,0,0.3);border-bottom:1px dashed rgba(255,214,0,0.3);background:rgba(0,0,0,0.25);position:relative;z-index:3}
+        .lph-tabs::-webkit-scrollbar{display:none}
+        .lph-tab{flex:0 0 auto;font-family:'Righteous',sans-serif;font-size:0.72rem;padding:7px 13px;color:rgba(255,214,0,0.6);background:rgba(0,0,0,0.35);border:1px solid rgba(255,214,0,0.35);border-radius:20px;letter-spacing:1.2px;white-space:nowrap;cursor:pointer;transition:all .25s ease;user-select:none}
+        .lph-tab:hover{color:#FFD600;border-color:#FFD600}
+        .lph-tab.active{color:#2a0808;background:#FFD600;border-color:#FFD600;box-shadow:0 0 14px rgba(255,214,0,0.6);transform:scale(1.05)}
+        .lph-progress-bar.done::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#FFD600,#FFEA00);box-shadow:0 0 6px rgba(255,214,0,0.6)}
+        .lph-progress-bar.active::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#FFD600,#FFEA00);box-shadow:0 0 10px rgba(255,214,0,0.8);animation:lphFill .5s ease-out both}
+        @keyframes lphFill{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+        .lph-header-top{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:2;padding:0 50px}
+        .lph-header-title-wrap{flex:0 1 auto;text-align:center}
+        .lph-header-title{font-family:'Righteous',sans-serif;font-size:1.15rem;color:#FFD600;letter-spacing:2.5px;text-transform:uppercase;line-height:1;text-shadow:2px 2px 0 rgba(0,0,0,0.4)}
+        .lph-header-cat{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#FFD600;letter-spacing:3px;margin-top:4px;text-shadow:1px 1px 0 rgba(0,0,0,0.35);opacity:0.95}
+        .lph-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;
+            background:linear-gradient(180deg,#FFD600,#FFC107);
+            border:3px solid #FFD600;outline:2px solid #8B1A1A;
+            color:#B71C1C;font-size:1.2rem;font-weight:900;cursor:pointer;
+            align-items:center;justify-content:center;display:flex;
+            box-shadow:0 4px 12px rgba(0,0,0,0.35),inset 0 -2px 4px rgba(139,26,26,0.15);
+            transition:transform .15s;line-height:1;padding:0;z-index:10}
+        .lph-close:active{transform:scale(0.9) rotate(90deg)}
+        .lph-nav-btn{width:34px;height:34px;border-radius:50%;
+            background:#FFD600;border:2px solid #B71C1C;
+            color:#B71C1C;font-size:0.95rem;cursor:pointer;
+            display:flex;align-items:center;justify-content:center;padding:0;
+            box-shadow:0 3px 8px rgba(0,0,0,0.3);
+            transition:all .15s;flex-shrink:0}
+        .lph-nav-btn:active{transform:scale(0.88);background:#FFEA00}
+
+        /* ===== SWIPE CONTAINER ===== */
+        .lph-swipe{flex:1;overflow:hidden;position:relative;z-index:2}
+        .lph-track{display:flex;width:100%;height:100%;transition:transform .45s cubic-bezier(.4,.1,.2,1);will-change:transform}
+        .lph-slide{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;padding:16px 14px 34px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+        .lph-slide::-webkit-scrollbar{display:none}
+
+        .lph-slide-title{display:none}
+        .lph-slide-aztec{font-family:'Open Sans',sans-serif;font-size:0.55rem;letter-spacing:4px;color:rgba(255,214,0,0.5);text-align:center;margin-bottom:10px;margin-top:4px}
+        .lph-slide-note{font-family:'Lora',serif;font-style:italic;font-size:0.72rem;color:#FFD600;text-align:center;padding:5px 12px;background:rgba(0,0,0,0.25);border:1px dashed rgba(255,214,0,0.5);border-radius:8px;display:inline-block}
+        .lph-note-wrap{text-align:center;margin-bottom:12px}
+
+        /* ===== GRID ===== */
+        .lph-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;perspective:1100px}
+
+        /* ===== FLIP CARD ===== */
+        .lph-card{position:relative;aspect-ratio:3/4;cursor:pointer;opacity:0;transform:translateY(36px) scale(0.94);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1.2)}
+        .lph-card.revealed{opacity:1;transform:translateY(0) scale(1)}
+        .lph-card-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.1,.2,1.1);transform-style:preserve-3d}
+        .lph-card.flipped .lph-card-inner{transform:rotateY(180deg)}
+        .lph-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden}
+
+        /* FRONT: yellow body, red accents (inverse of site which has red btn with yellow) */
+        .lph-face-front{
+            background:#FFFDE7;
+            border:3px solid #B71C1C;
+            outline:3px solid #FFD600;
+            outline-offset:-6px;
+            box-shadow:0 6px 16px rgba(0,0,0,0.35)}
+        /* card front aztec removed */
+        .lph-card-img{width:100%;height:64%;object-fit:cover;display:block;background:#FFD600;margin-top:0}
+        .lph-card-front-body{height:36%;padding:6px 6px 4px;background:linear-gradient(180deg,#FFFDE7 0%,#FFF8C5 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:2px dashed #B71C1C}
+        .lph-card-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.78rem;color:#B71C1C;line-height:1.15;text-align:center;padding:0 2px}
+        .lph-card-price{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#C62828;letter-spacing:1.5px;margin-top:2px;text-shadow:1px 1px 0 #FFD600}
+        /* flip-hint removed */
+
+        /* BACK: red gradient + aztec ornaments (like .review-card) with yellow text */
+        .lph-face-back{
+            background:linear-gradient(180deg,#B71C1C,#8B1A1A);
+            border:3px solid #FFD600;
+            outline:3px solid #B71C1C;
+            outline-offset:-6px;
+            box-shadow:0 6px 16px rgba(0,0,0,0.45);
+            transform:rotateY(180deg);
+            display:flex;flex-direction:column;padding:14px 10px 10px;color:#FFD600}
+        /* card back aztec removed */
+        .lph-back-hint{position:absolute;top:10px;left:10px;font-family:'Open Sans',sans-serif;font-size:0.5rem;color:#FFD600;font-weight:700;opacity:0.7;letter-spacing:1.5px}
+        .lph-back-name{font-family:'Righteous',sans-serif;font-size:0.95rem;color:#FFD600;text-align:center;letter-spacing:1.2px;text-transform:uppercase;line-height:1;padding:10px 2px 8px;border-bottom:1px dashed rgba(255,214,0,0.5);margin-bottom:6px;text-shadow:1px 1px 0 rgba(0,0,0,0.4)}
+        .lph-back-desc{font-family:'Lora',serif;font-style:italic;font-size:0.7rem;color:rgba(255,255,255,0.95);line-height:1.35;text-align:center;flex:1;display:flex;align-items:center;justify-content:center;padding:0 2px}
+        .lph-back-price{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#FFD600;text-align:center;letter-spacing:2px;padding-top:6px;border-top:1px dashed rgba(255,214,0,0.5);text-shadow:2px 2px 0 rgba(0,0,0,0.4),0 0 8px rgba(255,214,0,0.35)}
+
+        /* ===== SIDES (accompagnements in plats) ===== */
+        .lph-sides{margin-top:22px;padding:14px 16px 14px;
+            background:#FFFDE7;
+            border:3px solid #B71C1C;
+            outline:3px solid #FFD600;
+            outline-offset:-6px;
+            border-radius:12px;position:relative;box-shadow:0 5px 14px rgba(0,0,0,0.3)}
+        /* sides aztec removed */
+        .lph-sides-title{font-family:'Righteous',sans-serif;font-size:0.85rem;color:#B71C1C;text-align:center;letter-spacing:1.5px;margin:6px 0 10px;text-transform:uppercase}
+        .lph-sides-list{display:flex;flex-direction:column;gap:6px}
+        .lph-side{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-family:'Fredoka',sans-serif;font-size:0.82rem;color:#5D4037;padding:3px 2px}
+        .lph-side-name{flex:1;border-bottom:1px dotted #C6282877;padding-bottom:2px}
+        .lph-side-price{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:#C62828;letter-spacing:1px}
+
+        /* ===== SOFTS LIST (no images) — inverted: yellow cards with red text ===== */
+        .lph-softs-list{display:flex;flex-direction:column;gap:11px;max-width:360px;margin:0 auto;padding:0 4px}
+        .lph-soft{display:flex;align-items:center;justify-content:space-between;gap:12px;
+            padding:14px 18px;
+            background:#FFFDE7;
+            border:3px solid #B71C1C;
+            outline:2px solid #FFD600;
+            outline-offset:-5px;
+            border-radius:12px;
+            box-shadow:0 5px 14px rgba(0,0,0,0.3);
+            opacity:0;transform:translateX(-30px);
+            transition:opacity .5s ease,transform .5s cubic-bezier(.3,.9,.2,1.1);position:relative}
+        .lph-soft.revealed{opacity:1;transform:translateX(0)}
+        .lph-soft-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.95rem;color:#B71C1C}
+        .lph-soft-price{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:#C62828;letter-spacing:1.5px;text-shadow:1px 1px 0 #FFD600}
+
+        /* ===== Bottom decoration ===== */
+        .lph-slide-footer{font-family:'Open Sans',sans-serif;color:rgba(255,214,0,0.45);text-align:center;font-size:0.55rem;margin-top:20px;letter-spacing:4px}
+
+        /* ===== SWIPE hint ===== */
+        .lph-swipe-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-family:'Open Sans',sans-serif;font-size:0.58rem;color:rgba(255,214,0,0.6);letter-spacing:2.5px;text-transform:uppercase;z-index:4;pointer-events:none;animation:lphSwipeHint 3s ease-in-out infinite;font-weight:700}
+        @keyframes lphSwipeHint{0%,100%{opacity:0.4;transform:translateX(-50%) translateY(0)}50%{opacity:0.95;transform:translateX(-50%) translateY(-3px)}}
+@font-face{font-family:'JI Burrito';src:url(data:font/truetype;base64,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BgQHBQcFBQQFBQQFBQMEBAQFBQUEBQQEBQUFBQUFBAYICAcHBQAAAA4JBwMFBwYICAMFBAcHAwcDCAcEBwcGBgcGBwcDAwgHCAYJCAcGBwgHBwgEBwcGCAgIBggGBwcHBwgHCAYFCAUHBQUFBQUFBQYDBQUEBgYFBQUFBAUFBQYFBQQHCAkHBwYAAAAPCggEBggHCQgDBQUHBwMHAwgIBAcIBgYIBwgIAwMIBwgHCQgIBwgIBwgIBQcHBgkICAcIBwcIBwgJCAgHBQgFCAYGBQYGBQYGAwUFBAYGBgUGBQUFBQYGBgYFBwkKCAgGAAAAEAoIBAYIBwkJAwUFCAcDCAMJCAUICQYHCAcICAMECQgJBwoJCQcICQcJCQUIBwYJCQkHCQcICAgICQkJBwYJBggGBgUGBgUGBgMFBQUHBwYFBgUFBgYGBwYGBQgKCggIBgAAABELCQQHCQgKCQMGBQgIAwgECQkFCAkHBwkICQkEBAkICQgKCQkHCQkICQoFCAgHCgkJCAkICAkICQoJCQcGCQYJBgYFBgcGBgcEBgYFBwcGBgYGBQYGBgcHBwUICgsJCQcAAAASDAkEBwkICgoEBgYJCAQJBAoKBQkKBwgJCAkJBAQKCQoICwoKCAkKCAoKBQkIBwsKCggKCAkJCQoKCgoIBgoGCQcHBgcHBgcHBAYGBQgHBwYHBgYGBgcIBwcGCQsMCQkHAAAAEwwKBQcKCQsKBAYGCQkECQQKCgYJCggICgkKCgQECgkKCQwKCggKCgkKCwYJCQgLCwoJCgkJCgkKCwoKCAcKBwoHBwYHBwYHCAQGBgYICAcGBwYGBwcHCAcHBgkLDAoKCAAAABQNCgUICgkLCwQHBgoJBAkECwsGCQsICQoJCgoEBAsKCwkMCwsJCgsJCwsGCgkIDAsLCQsJCgoKCwwLCwkHCwcKCAcGBwgHBwgEBwcGCAgIBwgHBgcHCAgICAYKDA0KCggAAAAVDgsFCAsJDAsEBwcKCgQKBAwLBgoLCAkLCQsLBAULCgsKDQsLCQsLCgsMBgoKCAwMCwoLCgoLCgsMCwsJBwwHCwgIBwgIBwgIBAcHBgkJCAcIBwcHCAgJCAgGCg0OCwsIAAAAFg4LBQkLCg0MBAgHCwoECgUMDAcKDAkJCwoLCwUFDAoMCg0MDAoLDAoMDAcKCgkNDAwKDAoLCwsMDQwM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) format('truetype');font-weight:normal;font-style:normal;font-display:swap}
+        .restaurant-name{font-family:'JI Burrito','Bebas Neue',sans-serif !important;font-size:2rem !important;letter-spacing:2px !important}
+        /* ========== PATTAYA NEON GREEN + CONTOUR ANIMATED ========== */
+        .tagline{color:#FFFFFF !important;font-family:'Bebas Neue',sans-serif !important;font-size:1.3rem !important;font-weight:700 !important;letter-spacing:6px !important;margin-top:6px !important;margin-bottom:20px !important;
+            -webkit-text-stroke:0.5px rgba(0,0,0,0.2);
+            text-shadow:0 0 4px rgba(255,255,255,0.9),0 0 11px rgba(255,255,255,0.6),0 0 22px rgba(255,255,255,0.4),1px 1px 3px rgba(0,0,0,0.5);
+            animation:neonPattaya 3s ease-in-out infinite}
+        @keyframes neonPattaya{
+            0%,100%{text-shadow:0 0 4px rgba(255,255,255,0.9),0 0 11px rgba(255,255,255,0.6),0 0 22px rgba(255,255,255,0.4),1px 1px 3px rgba(0,0,0,0.5);color:#FFFFFF}
+            30%{text-shadow:0 0 2px rgba(255,255,255,0.5),0 0 6px rgba(255,255,255,0.3),1px 1px 3px rgba(0,0,0,0.5);color:#DDDDDD}
+            50%{text-shadow:0 0 6px rgba(255,255,255,1),0 0 18px rgba(255,255,255,0.8),0 0 40px rgba(255,255,255,0.5),0 0 70px rgba(255,255,255,0.2),1px 1px 3px rgba(0,0,0,0.5);color:#FFFFFF}
+            70%{text-shadow:0 0 3px rgba(255,255,255,0.6),0 0 8px rgba(255,255,255,0.4),1px 1px 3px rgba(0,0,0,0.5);color:#EEEEEE}
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="lang-bar">
+        <svg class="rope-svg" viewBox="0 0 100 60" preserveAspectRatio="none">
+            <path d="M0 2 Q25 14, 50 16 Q75 14, 100 2" fill="none" stroke="#5D4037" stroke-width="0.7" stroke-linecap="round"/>
+        </svg>
+        <div class="flags-row">
+            <button class="flag-btn active" onclick="setLang('en')"><div class="flag-banner"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="7"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="4.5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="10"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="6"/></svg></div><span class="flag-tooltip">English</span></button>
+            <button class="flag-btn" onclick="setLang('th')"><div class="flag-banner"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="60" height="8" fill="#ED1C24"/><rect y="8" width="60" height="8" fill="#fff"/><rect y="16" width="60" height="8" fill="#241D4F"/><rect y="24" width="60" height="8" fill="#fff"/><rect y="32" width="60" height="8" fill="#ED1C24"/></svg></div><span class="flag-tooltip">ไทย</span></button>
+            <button class="flag-btn" onclick="setLang('fr')"><div class="flag-banner"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></div><span class="flag-tooltip">Français</span></button>
+            <button class="flag-btn" onclick="setLang('ru')"><div class="flag-banner"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="60" height="13.3" fill="#fff"/><rect y="13.3" width="60" height="13.4" fill="#0039A6"/><rect y="26.7" width="60" height="13.3" fill="#D52B1E"/></svg></div><span class="flag-tooltip">Русский</span></button>
+            <button class="flag-btn" onclick="setLang('zh')"><div class="flag-banner"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(12,12)"><polygon points="0,-7 1.6,-2.2 7,-2.2 2.7,0.9 4.3,6.5 0,3 -4.3,6.5 -2.7,0.9 -7,-2.2 -1.6,-2.2" fill="#FFDE00"/></g><g transform="translate(22,5) scale(0.38)"><polygon points="0,-7 1.6,-2.2 7,-2.2 2.7,0.9 4.3,6.5 0,3 -4.3,6.5 -2.7,0.9 -7,-2.2 -1.6,-2.2" fill="#FFDE00"/></g><g transform="translate(26,10) scale(0.38)"><polygon points="0,-7 1.6,-2.2 7,-2.2 2.7,0.9 4.3,6.5 0,3 -4.3,6.5 -2.7,0.9 -7,-2.2 -1.6,-2.2" fill="#FFDE00"/></g><g transform="translate(26,16) scale(0.38)"><polygon points="0,-7 1.6,-2.2 7,-2.2 2.7,0.9 4.3,6.5 0,3 -4.3,6.5 -2.7,0.9 -7,-2.2 -1.6,-2.2" fill="#FFDE00"/></g><g transform="translate(22,21) scale(0.38)"><polygon points="0,-7 1.6,-2.2 7,-2.2 2.7,0.9 4.3,6.5 0,3 -4.3,6.5 -2.7,0.9 -7,-2.2 -1.6,-2.2" fill="#FFDE00"/></g></svg></div><span class="flag-tooltip">中文</span></button>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="logo-container">
+            <img src="data:image/webp;base64,UklGRmxFAABXRUJQVlA4IGBFAACQxgCdASosASwBPp0+mkiloyKhLrj7WLATiWxu4W8gspd/3T8p+60qj2z+t/3T/T/2391flyqT9l/tX91/z393/bP5UdbfSf7B+pr5V+uf8r++/l385v8p/wP637j/0h/zv8N++v0A/qR/yf8N/p/bJ9TX7w+oD+w/5T9uPd5/3P7Ze5X+1/6r9m/gB/qH+U/+X++983/mf//3E/3m9gX9uv/Z67v7n/935Of7P/z/3G/7/yLftJ/9PYA/+fqAf+vq1+p/+f9Lfgh+f/wXTjehfcL+9/Oh90ZK+wzU7+S/bb9r/e/b1+8f8X/H+Jv5j/R+gF+P/z7/fbyLqf+u/af2Avaf6n/2P8t+UvwkfEf6r0N/S/81/2/cA/l39c/6PqD/vf2A8kX61/uv+//r/gB/lP9q/539+/z/7l/Sx/L/93/N/6L9u/Zr+b/5n/1f53/ZfIL/K/61/2f8H/p/ev/+3tp/bn/w+5j+u3/X/P9NJJDq3F4stswzzURu9IuTXK6ZrYkweV3EX4e0Lkjj7NK1B7etmQGV0m9aKj/zFYxFmzZdefHudqWmHnRWwRnngAtWkMQ2H057m9OcKkFgyiYMwPR5CwB1QCmS2MK6upvQTLv5+HukvI2APBcnFS9ddsM7Xrkib2fPO3m15lrEKpfcSyXegIP1ZnWyuERpuf1vZ3fKPU+7dCx+RG1hAhx1oEQmgogkItw0zM7Gn6oGXKBif4H58Ht/gcDtiYTb8w9WKilDYaCSdewQnMqYDI68yMoH3Eu6NbhwRNeeFkXQTUUdtAL25PK29tP1fy0kA11YI0nhLwATGeQYaUqeN2iicd9YSnct8s0ufu8KFVWDuRkSrPpq+UUmG/6mXuTbnR7UtaJcZVTMC20sRdYoNytaHmAVSb855huPE9UZQyp9SUcwlb4HdNM9jMh+WR4hU3yOxIlI2qGyv7uMxHXHeTU4eFcoyl+lUsLaR/eIBpkxEWgqdrZyq28SMiIlpaOY9p1SF8FJ0SiLzldIC5hJwOMGRCk2wMYBE5l3sGsEDUomYt1uqvE1MIIHP9UdltTzNGY+tjEQ9DXbs7uCpAiUFYdCGVN0wo8EDNEYrACDY1tru0xZo9GjkR9uL/5f0P2mCB5YgY9K1tYtamJRO9iIeJ3M35/rnsA/1yWsN4gPTvyd5Rn44CaH3g16DgutlpaFfYeDnZchhkZPlipkrVxTapFTBtdWbatm4BHxw8rXUaF9zQ+4zdzuejkQzdazJ8kVTW/CkKCeCk+iVXeit7QDnSAmc6pr73wHDDIXxftCd0o0AIUWKbPlbQKBLOeFazexmb8Ox7dOugwFienFrxO45z2HqNMYK/b2ZbfzLu7yzxkop9+XjX+NJIpJzdj5fXaItx07MNAnmqsdPSOYxsxWZsdMq+x/AUYDa5xmetkH7bCiQYKLDgvqL+QSPctf5o1HMlW05nDPrq6c/d6WfYNAYbgfnkD73HkMwlOruCYkYUfLjb+fk+/62ehgCgwC4dxOrv1LpCMfpWUpl8hJfoIc9HaD8eAb/siHOjwvS5m4N4LRNtRUx4t7BVC4VYKQkzXAKEVhWwIm/+nlMJy+iJR6NkpJbe/PbucNr57hTt3VDJ/z3bB7oa9caO40qvakBswxBzDVVyiekrJ+PutmJt7DpLDMco45jylBimUeLuIOzlTuwcToEpjT0PcEX/n4vw4Df9uZC1YzMdxBaUbo/x5GVwCKjWJ6xN5X2y7h3kHhsZwvRzmv2qj8GK9NlYuGzX6/itxf6XwkwvIHdDM1iMoP0jf/wI4o4VPWsPYmAH5sEMFaO01JvQNJh5ea/LiYEf3hJ13lt1bfrFYWzK/JhPtDkoOwQglcEjuh5m8I9EkXnKOWVuXQ0axFN6VXYtEPhkwR1g+BIBUd+VObYVGorzNJIIvt0fuWOLy873G+4cIFgOwIbDj77cd/uq+3dICawAo1R9lfG/rdALmziXS/yRgP+angiYl3doo/2ilVzDH11ZsNi0cjeEiyETLJpeNHWu3VbWCxC8nP56aFQJFRZ0BbYoH0iQYfYfm0lpm/YhOUjVremguGSmYoiYHFacAdVVcAtGFizjMdbZgn7oh37/bVay/0LVWqdD1RvOofgZ/4/8QAAP77vFHAsyx5wTH3sAa/X/n+U7QJYMT9a/6GFyf/7h2/czC7KH/CDQOgrlGfm4urOaplmeDmjbCsebjLgFMQtHsaoOzYhUPM3uSzttLEurxC2ehAk45fia/jDIf2/Ul9BPsmIZCIP2ZaI5u4y3X/Sl1XcCxzjDEg+qGN5xri/IHae+tK9SRcvSWmmCKYKdMmPWoNsi6SBXt4jXtS2gUMfFw+X101+A4Erv0QQOj/5Jv5f9A67tMTXpyZMV9z6zrkjc9SMcmRUSKqFqo7prgrn4cQ8b36SSN6RMRM2M0TUscsNbuUgyAGJOfORMAGxQKBMMmaO8eIuVQjQjlaVaRKi8NGLCJvphkwtbslPVCjuf+jx2QZcIcs7t0kLmIZBYyzhwdPesxGsq4hpY0cNmDyaW/gJcdWFysxH2yJWjtMyr7JiYeIhRfcSowgK0ok87IbZNtgnmAAANNjTBIKfcrIjKlV39A8CcWtrrCu9d3K+ELux1PDfbzTgwXX4dRsop/RaoZxQZGrcz7+Plam74amxPPHjI+sAH2W+A6Z2axLmUllRf8P+d732WZQk7VVm4+Wtx0/UlyYto/Euwz75BRlWnVmQNxlGst03DX1ruvpprHCwe3bU4hrxuIEoRrmPQItNN9AUkGstTuyC8vvhIw4Q6C9uoT2faM5CuSmKyEncTchzCRzthsNPUxdh+tl4Sdowv5JRw8bQVcX5EMPdSAlRKHt9fT/ByR8vvg2psBlKiFCXFUg+GzFVEN+vyPxpH6iNJpB436MkGl2L0OYfaBR2igILhF8uWxbTc6EusjVd71hKcSkNEWprUSFzk8K0Lor3UoNyA/VAQ6FJVYf2/npzIz5G67ivD4vewYuuhAi/vp6YEVbToGKoSEckofqUicSU1qUibMfO8s+YtBGdCGwvc/smcAHW3DpO/iKmkWCmQjVrtrm9JO+e2XKyBr6sY5lcQ27zhxyEE1c5p/6XBMLBx+EGdJnNM6Ys7XWFCQshaLQrwtOAXqcuMZcdX10bs9JZinlTZJjJwEKHWJCycbxc2un+g8yw8uJ5dWxMQac2UPNwwH5cooAVWCSSWMMZ8Y20sBdu4HbsOkaHoMQWzpyS+Jg+AVyJbjTyanF/yIlzm4vNylQRyP6J/w+Fefl4YS+J3zKy7OY/Vw2rnteQaxgJuuycKUL23HjNuQXqDryHjRrNwiEbsVNvBcaWMpg6uIAAtngYSUG/qBFlZLs8wwYZo58mQty0naLmaoE4luHVt5jmgDumDiL60IpR0s0BzKrVbAW4UgLDObI6A2f2HBkkF0+ocFuSQSUNjbEQab9sl8ziYwfG/6+CZSLlscLwzS6hIHIaVnFwV2J/Kc7F/eLeripUhGlcafjc326K/ExpJ3UjgBq3mXayrxEmfRvSGBjjFlsxsl8uwmF3c1wy/5gkEQO1vwERqAhVl25dY5b5cAR0hTV8oKX5k5JlM3MT01Bsb3+XtuOeie8E+zohz6N8dfuymYvFKS2fFnR4aYW4cJSm5o1upxNsBridgcOFAhNlIhs1VjSzedE/SzP05m27eV6vqppgQDP1hO6nbya6LpXHbNoX6BoVK+yvfcdy0SI/Bq9aBj6KWlYw/BNYextz+Yec0z2QkXsoENP4yPGwRfdtjLism7TMoiYu2BvxjPa7R24OYgPo9QRwWbg/cuS5jMKezj1/0wO+I9tPtLnG5LCwrmbg/WDxwCAqgHu5mVJWGfD5XKmiaz1GCWnAL6RhLAMmDCWZ95uGr13aPIUnlhwbQBSbYze7L1DpOEFHj4ZNjeytTqeU2uvIKYGfGNbRHuV8UE6AUr5jnCs27CFznHr6YaMIMlu9Qo1gACboNyK8ZVBc8EG03ZQ5zAV/DiVLmm4wFjweNsBW2iBmsFRfWUSYY2HLBS1bY+ztyZUhCWAcc0SUQn6yBSEuBbA9cVcHuyBTgCAvk1FwgKV9dV+N9IHvngNdRznJb/HsoDei6o8LYD8T2vBXK+VTImLm2YinJUcVeIaJDjH4bo2RHHJ3t0fnbZVJG2P2+nYTnhYyYnZDSDPEydjyOomNlPEk2ixFVBpJMyPIqNdS+GKNjGc5XVsB6E//iX2zqsi9R+2cYqDc4tnWSdCMWjN43VdTgDnZT7OZZt6DmdD0FtGO7R+oAtDlpi6z62W5WXW3qEKCLG6//woDa6t4E9sVh3klbvWemw9dLdBUGUPsYQc8do+IznV2rr+7poPNAsTTtGbeEf2xrwbjCVzqvXAF3bI2wqAMWTmNqq55rxcg2R5Oe0YCF9gZUuNaOw5QbFPX3RZRu+ttAUzVgu3rKbuvS0v2gK37JGB+UxfhDHyMGholfuo44zc6bJIRMVYN/QtoZm28nkunEzhmoLAIKf7ReytZNldwvNU6dlwVgN/JXlUpBNScV91fBmijnSwf/gF4u+MV0aJZhDDnnmyw24xaIkuU1JaiTGvQhmemsx7jKvre6AX8X6dfW57qTxACukhMIlDETOPZwCOVAnEr1j7hp8eyhSDZv0sOpR5CqnqMcjaUq25KjlRBKh2IG7Y+fwSJoU2UBbm7oyvujgJ0cnEVqwqS0QPO8Ai+X2wdJBMBCUU6snRNF/QTI0hq27J4U/AQO/ekoSZEEJbqVYF5z7GaL/vYdC1ItPsQqqHnp6bA80IK/u164lzR16/nqkDRf+Q7GZHRPpJXtgYLwCUzYqmoKSffEl7zoCCz4fvu/h/VPyojlMI5SpI5qZpvYGZ9kwpVOzVWaJFcSpuA/6N26FK1Hz0rWPGyQilT2TwFGZLM+7AltwrgsVCXmYvbCiKQTDb5ojjNe2VRmBOEgs5KtmPl5PbEibnpQCeinoWSvQzmMqnJ2sFDivaba/3jwMB+zv0rppifBjLzeIKftvCPOv0/1uVhz0TvhsgpE24taFkTkUiZHLig3erbE4HG2odZCpMLtnaKzvNJrxaS0BWDlynWvK+woWQD2MG9vGJgM6vTHcnC/DThHXPxGkm8h4ix5AhbtU1semJwOsjYnNgauPfV9ht436uPzIrbGsY3J/JTxVSn9Lb4a2FUSaVPZzYrwh+PqEHUppFTpY5e5iUXuYqI8rK0+y+mmSBrdKXcgSG2qQ+RCBLpDyFRFWRAOnz0lPe96qeJLrtafW5MShZk+BXPEhuJO5crnYclWQigSoAE2Gdi+0AAdIU2ieei0xIc4PAm9aBLdsMtc1p64wO4APITmvHhm1jp+jxy1N/XB8ivl3h+GcG8Pb8kNsozshXE58PpIQwOgIZnqWPcvH320GRxsMILqtPiWBCxS2gVIhxe1oOEmfmGB2/ri3t2JS5alR/hdEHoQM8uyeCOPuOtn/QDOCyQA6KJRs4uaPl1QbUuP6SYTWDrpJkHsR8Ox1mGFhLUuXpepfeVC9dm+XvruU+ZwrCdf2XOlp7AF6skExD48gJ8Q//Qgsq/k3+dz3qf1KX2PHpVCpC/w2UMByHpiZuIlRjxchncebsmn+Lu41p8CwDolIL/7S0xKSQIYb9pBCtT86GMGRgHfj5YRzzhGRl9gkiJw2P4YagR5n6Fkp1tWnUNH46njVTJ1Jv8XZBaUT9Dljx8dRbKbU0YDTFudn4qWZy4Amvt2O4COuckKaC9883KNlBiCQkm0PNIE7aO2ywyG0lPZGHy1ysw9IMJeYm3+YwOer4HTyDVmUFH9g+rzpe2X81hf+NNMUzo3AQM2bDhSgWyfMib8I8OSyqCzdzDUCCV1Z05WwITntjtoKtMMTeGQGrgalKYAJC5TSTXBpybbHY2CeeLsPZWqoA2fK1xr6Cw7QLSd96M3qiXJR/J1HeYqOiPj9SI+9qjaDlYWlq0wdPZacsLUSp5u/FxbgtqvvZB44g/osecNjlaqF2+QbWfJyAq4atibK0DXVZAuM89N/8vC1KfyYc8ImDq0snePhDTvrXGQlkj64WY9cv6SVtl65O85zisZvExa/H6dzQ/zvWr0nYtkuaLoT1VhxjdxApdmMW4NfvG9n4kj/5mOsz1+VI6djqwpQAz1+XL+BGBLNUei+/OBXp8gyKVD1Mu9NxIipTs59yUtK16aaSqY+Hu9QL5yIsfLsusnvU2eFObW+Rb7aEJ33ENSbMqFqMnAPs9MlG6+aHlZE7+HGqYVNCzWuXekyoMbVZArIY0MmwX7/dys3GBTPoly4b2vp2dxOIJeaaQ1x7kS8Iw4zsagzH131acUQ2dWQcXa5i12KBKj1O4vGiopB/UOEd855S8mCGN8Sxpk7r2RJbFl+6LLn22rtl/rwXrYR6vTQzPAMiEh0ZmAN4bGaUMbo2Sp7yk56ax2Wp74/4Wm8iqEG6njBwLMGKjO/c4H9reciWxkFuRqEF6yGU0MHeEAp8VWA1PkXQVzQOYGc4HAHZE1n0ltlQj0QyrgLqif4T7kBsMx9oI8d/qmYnOIWnriI+tepRhZUln5ndHa6rZxNqJ/knZt2jBAAuzYvrGlf1qR8xEGC1A2B90FglegjDKg74aUOargJVWc317fhhroqld/8CTN6IeCUQuAp08dRW8gkhSl3OtrY+ybmr3lY02eQQaPE6LV3A6vsP9sICIOU1sV8EC+1PZ8on3Sw2DPi4MojGIHq+c1zdlN1iY9vinq/UFFVqwoh7BJm9q/BK40NIYDHsFFs9CzM7ihCpQWu5++zXzFdh3GnRPcEKDm+B5sht1lamfoqp2S6VvU26qfjqeeAy6kYXndLigcn3ppouMgAVrsbu3WBthk7ESvf88nlb0/cbh5uP2Yoq/WHLT/sMjQRySzJW37m0FDEjvISwSucUM9PkLBUQl6rR7nPLrocsapEgexGLWq7o1h//G2Rq1bGFBQKIh/U/oDpGm+PQ7Cwdc+BqRz3CCSF2pZP1gh2xGPHuOMh3H/IgSrttEcPmZKtkyW3jtr/gA+HDeTS62wMqJLABjTV91xKgzX9GLbpW310zOKBrGbrG6NBIumWJBWZpi8rppuf60DsMXaE7QaoqLEcQNzc8ynesP39Lb1IKXfBEQJwZvMxq9JZTbJL5RiRrkcVHhKv4V1j+xcmUzdueLyVZWSHfrWZknWFPR95Ds4vDrTgM9Gf+h583FpyEkBr2APlyWC7iuSVK3EaFa81G7EFk/py8APEti6yMx7rMDh+lKqijQ3HNhfqsgFtdGIYvRJqxjv39ho1zHfN4YaMiCLpa7OhmPCrADs2HiTAwTQ7HQQK66odxm5QNGykGLL5ZbJEX93otja3P1H89QFPCDjToez77XoSWHs77i5is9bi2l5ECIb0R0TfeR4mTw8NGGC/pthhVss6DyABEmka5CbgE6WEhm2uwKXrDLD5V6u6p3UOAisYohYTxetZhn3bHo9MBJpX3fnsnuGC9fPMHXwoXtClScPNuQkC4gFSnPMG9MTMmhdQzURRGuY2za93Dmg+QdpnyFg4BuJFEWtwC/LVVqSJlnbnslpen8ZdmUrNNjp4gzHA+I2qps7h6AD1+hAAK2wir8INk/bIAI9alwEDgP57sXoQon4K0zkq5kUBXH1U7HuCG2YaHoLXF81Q7lkbeScHQIsM2wWTxYnZxIEk1tZTTfsb1ldw/lamhrrJW3D2Gkc6Un0A8Y6by6470RqDXMMFyN20vTE5MFpsItjErdqiS9fvQO0qUlnu75D00ec0zxtVm3UStFYfcssd6HHBfZw9wdmiBbxPIe2krejHhyc7VErTYWGUSFCrYbXf+pRT/LmpyViFSrgEyyYrxOZ65TJaPvXw/ZbnazjxrFBqLxQG2MOnk342bRjsznLcIwkzOK985ZpKykK5g5Hj9Z+9wO3wU7ki/yPRZoE5ehCjGoJgrZZkDDY8R5R7RAlCdsXyNDAyCFgK48uTqkjkaU3+QSQgFa0viICeajI/co+voVEGsVlFXe6FDCC6yt2ljhY+K/eADppOPS/gbjCG5LCFYlqWKHXbHIeqWYL6riJ1vCWUwNfgXta0Gj/L6qNOGl3P+tOSbjdlKjRM0dfFAIKYcdMO++NcS3OfigJbmutXPYmep/k7snYUHN0yQG2IXW1iH5x7caPYH1sIn96MXvWVPzBTJ46nvN3XkdTMqLFNIeLkuQJayiWtgnVB016v9DePonGrZ91+x2wZFdjQb6nK/szYnj3jwuZIHjCj+IOXSQOlps2LvMrD03oaOSsSVhqcc13Q88FJPOrVsQs4Xb/n+SDt47dv+TYLpKgJoqB6RC3qgMwv5PYP4oGQ8/TDnZCHcmco9cKqCmZKJk83npgn3KJ3FAkUPyxLRdY/b9r7AdlUsBT3aSVjiSspdcc3CKsROpWCumu/snh2lnJybhkEax2mXlFCZH6bWoF++2zhLjsWSein0u8WY8/8qopSrIcfVPsO8Zth53bt8j6+D6x4VV9YlUP2ankU6cDgAAMp8Tk85Gz4Uy/JkP4WmOLXvrJusVIlJFUb4nVaTiJyzUi2kQMwLw9JP0gYPPCX5wxWA9L6BgUoXvA3YTFITY++PbmTR8mDoEhMNXIwHOJjFWCee0chrTHqKoT2Y4rjOHfDAqmHA5xkpEr7AYW/ydHjnyCQBnLyj9H8CTBNxJXpoaT6GD9rf173/Gn2/YVaBV6OfElsvAiqd5lbMiW69woWIY66aDP9XxDXk/Nw/aTNZwiS+4XU5b7PLblDf8IRSNfLt/BeYOMcu3+SbnbsXIA0S+8wmqlS150Am5RGftM/i7OqscBjNfMluOfCsTQ151h0mEPneHL5oQ/mB49OWNcHxdLEjn3DpXUSdIn9rfNvXnoTxAHjDIYKGSj9J5S8lU2O1dh6Uv/ZHWm8qN6pYlGuvp0v45/GSc0oFq+Cnszqdk+lpUJLzaoap+G52hCmLUWgKzqIC4s4O5BsFoSXjGj/6ylkAlUa0qTY8dZuX56qkCuFTfDV69rJMjGqkQ9R53eIlZzI1yAy//2wYF2Ie74wv5/dAzrV0fYXyp7ieSCEih8tq+1fVvXvWRnrOM805yEDc1FMkc87gr4DbmOdf5vX4yMFe4rbreu/9nus7UWDlioKZ4CB3yAMbX4i8aVbkfe3ioI666F2zIJzMf9hKRs4uFm5FomaV7UjARC3Go28L74fyfrgIkk+tx6OuCpqqOqr5ONYqOft53rgvpIjeNjjXQmSQWM188nRyMCpHp50p++E7ilMykoc46ixo6SzGAB1W4raJMgPboE/QdRs8S9eero+hKwqoptgX/iFcUFaCPg5ex266vMgLvPE2pOT/nEZMPi+2zavrJMKt8X8NiN8RVoS114eKeeKDsb6SyofCKEjAIVhfZGCoP1j89luWhW4oQL/kxa/fGlDthab0Hi4R4LjT+3KgyLORLG4ldcESaaKAIKF+p4XMHdoRNPSapcdo40YYMf1rpDLb/VrrKmR8QQzA38lbmVsqB5IwPI04t2Did//9XtLhATOGgVnW5GZcHU9hzEg0lCpkfxSjoupK/egSKKeZvxJIDxpQnlriXs9x5p1bSJf/4voLs4EQGVgqisEk7KXB1oLEZlx8eZmNGKPsfU85woCTlT6fbelixEwF2OkBr2aL3mIJw0582p6CzxKPz0HmfZh7s6ygYGM/RvIxHdVXnQkYNa/kzVlVdInUdpQU6JPj0koEUXm/+lAmYcLkJfx2Lnr7xlcPbVHwmKX2a3ZwXUT3gTBE/9veaokPmil0mdRrcVpR1hLeS5BxrLZydfvovkthEnZIX1C+pBUr/9lS9+Gpux5IPhToXWkbbe7vafHcTldiSAldrWjAN/4GkWw2cpyxRqXmCByeUgjx464PLCFSPSg/MmHZIsjFSwUeK/87x8M32KeDTHi1QkdKVeVV6oAlTZmbovR/WlX0havplf3owx+nyD15J01+lQoMjcdlLXAni7UMz7Wb8Mc2lZxxja7hcplHdNHBXAElnbaO06mqaFNjye+AcR5w6L9YAc6LrtKKoHEg5BtIX5P8Terze9wKLSdQAcutT6zS5/L1O34DTjwvPCZ5jy2CC48BLzrDTPQsIv+VUXvHDwHJq/sZfqxZgrgmXabo+JFLB7mHF35o+RFRUApzp0er4cWSjI7aVzprdDtYh/D8N4j31uCy00hBKmCCSc3QznfgVFsS6MxHNBZRjf7Ak60f9tvof8K/KFHWRiGKPahxTyWkSEDq0cKy38Rn/XLgWXwoDTyLYjtftbp868nNPh/aynF+MZh6emtZOEyav7bro5zxR51+5KWMdricc7p+QKmEfTZzucORuOdMieUckrxkR0XAJgCC9oRSGiqpd7bvg0HVVAxV0wHqHcWXnawFhFwUNZJGXyu7iVwqP/mbABT1SHli6BmYIWOwQuNno/SeGM6tX+Dga4WhSY+apLM/aA99DHTYgglr70+1Ne+zpDllArOBtqKwrAOLoTf/rz2cQCSzu32WXLdgLyr6EbInMUR2sYr8skZXkMoQ9KNnbEoS1fnTlrfAib/I5/S1n100rJ16I+y1FoHbIheNxWk6kDKYavnq96zXbbP4Wcugsefc0/XH6W+BCxQ/NTcHKHV34y4hEAAJpkplOvyTYNR5wHX5EtyMz1BPbqid5V84mUoqEVvNfi+d+yi9xl5o1eapE5flWmCAi+4kJzAtTobgzm6r977o73V+YiTcmnLe/QOqRVgBDfEeqgNaMnsWdYoccCCcEF/bx60qzei+nLjEjGx/118w8pp2teOkv3DJqcm+zFv1Pr5Ul6DfiaYILf7IKM2VgqswLBpoZozKjS56XzIQML1voW3/YpPuJ4vE57Z7P7aExG0J8awgrt9oac8CmfVPD9o6OPyywUxZta9OKbaT3WSeO/ccgirky5CSq5OnErCODarVdhFKodkaSvLN82RBT/nevzBYDffJbE55MC2dRxkndeLOJOHT1avlxdmksfWEJ6jgMQx+dVwtlmOdranbiQqch1xWdCBoZ8s+QCQLg+SLSq2SNi5xwl9aA8veRmMAQNhg7kX+QT+AxRADojJv37WI607yAqS9JnaYse9OEtx0EN1xu+njHbFUuOzE+xxMWzdY2hlSNcAj1i/siibxgBrn16PbAZoLb2TGpVa1N5T62XJ8v1f+SM9HBxJGy8WaiCpse7Xe6sYh0eHwRsQqpjE4PMom1ue/ydW2y+gdMpxxBeSOGve4ycYz3akLHHI4whNvQfVUybmtAAZfNTB5vTt1my9xVwo1Y+TClEL+/sW0N/hNWXKty9jl8Aa2ucG65+qfSKMZoI88alDf/Dm/9vjMdkr1aByOcYMlmjWsk4Bs12wqxk2iQ21qeKGAkjGKPIxq+6rCwWAvXulMO8w8y35V+miUJedUuGnEHlXR/txsUwYnDVFQWq7dBlf7kxKR3XvS/er+7mGm7xbHJKbA3LTwmtxw5J+FeHdTeZqHCccMMa5LJ3A8vk6SoFdz0L9yxLnKCXzLNkNHwI3UknGKjDRa3NvRyU6GP5LRsbV0Z8FBs0VHY3+7ImoehvXCVlM9jXBVny43BloQZzfMAfiAOQ9mv8es1Xvs6e3OdcdvZItjhZTL1jUrpr6foF/gp2R548Rg4QCW90etpP/i+3Uc9dGMGBVzn3ZDqEYSSPOp2p8pB7zbioPnXevwJFXCLrtt71ed3fsAD+d/Sg//NubkXUZBTWghlXDd4sosk7ooe6+Qie2qAiZuXLYFM0JO5ht6+DkB1cv+amF7lSFwBi0oTfbq9tbhja2JvwlvMbPVJKVvmcrMpPSsF28eDmrwzvWD1VQsHiQXn3MQjVgt9bJjKxanq/FJGX4QLEe5/VP/8uXTXGtRIvHwiRC+zxISgRfA7Xyx8R8zdA8m0MksKlMPDFlMISVyUNJjZaZuBG+E0dkbpZ6mOZTaWZaOXtM8TUP4p4kp0KedaeKrq+uTRrsLfH6SYSDbLCaWwayqcuVl6CAxuSbSl/iHNNpe/yTj6/2jPimmN9Ovs+N8hGhrX1+tY7Uyk/4+oC7TBXp51J9pQyHjhqu/J/AriiLtiNcihDNGuU1Wudl2M1h2dRo699g8vGIFbRpxfpWQ6fZ3ShDrpuTPQAza7tYM13lmuRl1S3owW8oKI81trdHTi3k7q9rK9r8hSzmYwP5kK40IyA0h8yn+0UZypacIbHQN0M59T4uJmXkjA0VuLjqu9StFI4m61gCtQwf5WccoCXgctIZQSHF+bsE9rl736HzKFMC1WZ6gBX6gZZ925ShVeKKRn5YnKam2GAMO7cMg9TfdNYTPX1KJgvhKyZotBHpg5b1BMUawuZp0zFfJYdRuis8uf+4FGLYcXNGNGxP4uBkXva5auRrI8qK4dv24go11WrijqqPEmHo5NfrdPspR45WMj6Y0+RiB6unOnt8hswDfwN84K26/8aUp1duRdbFDyn7hj97ZqTCAx5YVyH/EVw+IhyM0Kzq6uFsEn9mn4ShiBCTJ5q9JX3ZZkm2IxkyeDPPAh7yHmMO/nhUqxUT/FYemUdLlWG62is7qlwhW3uqKtpaYi6VIDkjlvE53aGxKEOxDUWz1hzQ8E85V+GokiXne0ScUEIdTUcNgiEurB4Ta9gGqdTBMFTGmwiGJQ4Qhp2CfZyuezMJKY2uqmv+TAGPZtqVqe1QzdE+kW0LUzmTrcLbIac6HIes86SVc1cQlBiVwPU4lfZ2NQ156oVLtVnvvfFORAWYTettgfxY3SUzyunZ9y7geSzaKOQueH909cHZmnul9Xh8hbQHQT4QvXRX0ICRnSckrfnnXNjkYp8Vq6vbJZ4dgfkvumjUojKLMtnG2DWhkGCk9yl7o2ULD+Kr4VMhjtZDcOmZxUyDAzrm6aJ7Q6QaKn67z3Q2KgkUeE5d8OHyRU7nFfClWaoY9dVTy95ie1cdFHMwOT7z/3lz7qV6xMdTngaM7fZEmu7ILyp6ikuIa+yK1NJFe6hkpAioolFmbQPZwxWOmzbJ6C3bPZ/ZkL73ziK9z8LI+EnWzOquo+qNQ/wVmgQUxRNw1epRVTFv78hY4VUvx1nSrYJjK/5iNinK+DoS+KFyMfKaG3bdqx1VAHg2O84eqlBjb3Oj9XerTOzfrDSXyLrYpWCabfQRT1XLEUg8nhr5go64Eqx952+nTv73+gL3zuuPhmZcaX+RP+rxr79D55XK+UfH8+Jb/5uLJnxiUZbARz9IDRCYi7MB70xuvpv+tihIt9abqIO+tH9112EPn5zsDXfJxI4JYjclQzQ9P4K7J60zb9D3E+iFWMYn84UmbD9Kc2jedwc19JyzLpkeRnisn84lvYcWqw5wzFVA6LbiCsanOHEzzfqUr5VMHXNyVZaSzFEa5DQ14c7bLxXNTAXfCDuHr/vrkebD7okfAQZsPT3XSYRLEnLOpRWjLp8T8AFsek9dD5lPYOATTkJTAcgDv3FY6rjNOXePLvn7d3Q+57kLulrKl55lCbs4T/HHIOhzFC2lPPX4+6UzrwaMcgoc6J/niua4tS3cuCm4S+XKajKl4RBjfBwPqwOB6osjNIqXuWb7HMgaXgLTVAjesf3D1HOxi2+SKta3uzmP3D39QcDdYrVc/PDCDgsPpPGm1Lhc+BD1iX4qAqtUcW3oMVPrm7y8pJweJMECwFoeniD4JeEzCBeLa5x+FTrB/wdWS4dkPJHX3++ftev5XB30epRilJqAW85roQsO1ybTZXeZMlTR205QldND7xzKAXlvcarRHAcAwTcncrXp+bUTC+WB8GRYqAI5bw50oBB9YMLnZGA3vEvlhgmnyrc6VRXLxjP2gYakuJTHEylxdOHC/VqwKuxfY1E5ydmdfEKwuMI3A5ImKNAWT+MOF2VtfcZ7izSJgG5BdjUHjhlD8U8gvthbWlKSz3onNbHHlrZhKewrPhSIPDLbHOgojDkf/9cMsFKbShhsD9F2cnp/1AK8nUqRNsCyQuUHZA5j6wV61gBXWbFbHzPazux3KNzwmYx6grbwdc9pQRcKFQaNLBI+auYUg8C96E1Qz4ZaPOVAY6rcJKGMQtY4iwixw1X3LbC2BHilSw2StjmL4n6Qovuvu7n0b+CXtA7ipAqJX4xxY+anj5b0aN8gIODHaA0Pt3ze5vQoDpWdGCn6LUVr+aPyT/Hyh39zqpoidSPe8oxoQ7QkCJZYVgKmJv/TybGKcqTHcYuUKCGcoamYAQ5CvimA0CVC10Bk2XMEcrcsFy1MYSzf/YjvTNm586Ys+vxii7bGQxdkWB55WiZwOMrFCkT9nPlXuO1vnnEYiXdwZ77Xulmh1lIlHtVNNt5MR50GJgSFAHHGI1mmWcTYzQcAcfRjsnBYiloIf9i7gZp/o0Y+QgWSSmqMgyGmkwKXloHZI22qU/bKVFhVJVoz4axHPtNGQf9SkJ33XIH8dTDGSmU03dLl4Xkk/HNpIi1Hpc51OdwWIxZh1cHFEU84HmnthKzxDFu61ikuIqSiZbeFrLvCUvZxReGyNzXf0y+igfVTi3LhhkbjuxUIno/kB6g0UmWxLuv+Ha7QiVkCyJB2r906IB6ghb+rVNnj7s/9vv65rhrjg7kl7lNT5iq8HeVWEiYcmuzHzZuqhE0ZZVNMwLdSCnTSa/kb2a7EyH+UrRO1y5WApWS4tKgcoP6Q5rSU19EHzXeiT+kGW8W7N4jKCaWSQxT790AvJAgensxorLmjmMORZwliRPotckBMd38mB5oX+umW7jBmsJf22udqxTuwRS3ZAdRpt3dphiml4aqf3pbgbNJaCTdCyMLIWGfzfbKvZWVLPJIZZc0k9fswaB5RYsG/kefi+NTriiQ+3xLalnFPDXmvsgHx6/sM1vUz2TOBmYnfq3UcDapz7f7By5dbdY0IsEM4hcUdf6e9K52i53J9H4fYA5s0rkvYEH81rInjarUAfR2b8YCgfbw70YO5bhaZkyOveeJPsO+u4D+f/A0uvnmG1zQGFjqYg7gHGoH+jyg3gD9k58REQLLsk+OWd4RU4rRxOWKgF69+r86FAad9LS9Bo+N1pFMVL/DaPmHMJX2kMHh8uuQc4GYWknRjnBcQzHYzzkKoePHt+boTRoI2vRG/fcr3tQNM/3zc/+vtgkOXt/Kweyeh060+KcOjK91Sxib40R20X7CZ0LGa2wNmDDSOQwhT261Kqac+vkxLsPnTChfdUB4lwa0GX3nCf22O4frQOsWG6ZLpxrz7eg01XiTeWy//wPUp3stbNcDingK15s9us/LxxmXX3XeNNdB4jyDmfogZ4g0B5MEG6MZC296abWLCHzzkA8eyEZPKCy78vvaVhF4DUHZywz2Iez/eEcamMj4rUVVSJHatHh0lLUuNrO3pQWCt42fcCxxIl6yUJ3TuGgHnhKjxfy2pfdrEUUiowVekxL9Qi876fdqPWNA93BLYBiJozi7EwtlNPAjq5vzHxP0oAb/hyKjPFd8NJEIyiQAToS5DhdgNjoAw0WUO+zEnlqjaL/VkAw15oXcaSg7UWln7WYsfRKuhRQiukWRcLogJlbxyA+MIqY0u7MokKiruL+RELfwx909SqJ3aAAguywZp1QcEI6PjwIZeBftoPbiy1Yqusoff8rtpARouKlnLZ5Epf9Jwuw6J1VTEUfHHWE7ewASw06u28rhHBtfdbP+MISbb5rspOkhYGMMREBnsAlzyD1pEqS0k6te+rLiUUqTxg+Es1LXcwmscnzDzWVKVyx3+s4Hhynsc0zRnxAJQq5KRMaeIWihzlKueCEHddrKjDM4pXW7OB61LOwtVQEpN3c1WWPzt4l5YrDJj95AYzlctSi6sd1eJ6dL+6aVjpxocMng7KwNEhwpFNWxeONTu/mhEoYFFAlySiCfRukj3oLTZ9Q2CluTkWFLdk+f0vTIbvJh+pd0UqUlBo6epPal3po6vv0XssUhrnZcnFvjgtJ9ArFtr+5hguukLl4MtPBXJCK5+Zd9LJpTmKcm56WkL3EwkSswcfRVGhBD9mjx1SNpLdKTPXhEjzha4PDEFt8iP9OX3OoivPXHX0csMytNQtdp9K9XYLaAZ7FRZla894NAWGObB9OaxIiHcYfgwF+YIOmQ9fmpkc2AiP3i81WaJH/sl+5IM6cLWlgQ+Pwof1zIFtOHFnrxb7QysTErWPMVkX46uD17QvXHgNpGpR0+sZB/ug5Ojna43FDpP6/TKmuzUQBdquIt+WEdYkUNIIKWo4b0gdxlNXXlB65fbdb3WFvKf1AIqm7Vdw3wTB5rvmBcqc8Qu5W1Hdbt3K/X5HtVXGMYrMQkk1hXRsI3X1/O+fAiP7vnLojLfP3yHOqZhYh9FnZbYbZn/XSWLkJuV+78I2M3AiKDiWkUBT/+4mDZWhhghPYGsr17hy9VnUx1ZQj7kAOekifYRq3pD/uUSKjGdXTfXhP2MchjiDwLEVW9z8drei2E9AO/Es6M8uowS2k8e9l7q4KmqplI/mL55jzXuOrTHLwqs9qZVDIOeeRcynheQz0wmteABrUlTAufP5o7JUImJ+w7pudwINRGVNLKLAlVVeyoDtUX8kXl/gv6LsMAr8oos/Ecq+Amel8uQsYgcBkjCXbnWNcrGSHGrCMeAfC0oFGyWvPvEuBgRG9hJtpHgX8bYkfyDccFLUj2nPBJeI9gCAuyQZP7trafyZOTFU/EyYB5YF6hRwF9yYj0I+TxWwAfCPrHO/t2R614VfU0o8iNgyBNvIAhC1j/D3l+fg5lUmsJ+2wbBVAOxhXtzIUV0yq2W7zJDByqY7X1N9VTgYce19JHjVvDzxmdHDqlFkhRGZmDfwB6FPmm20I+V/CoECPWuboD8SWiJejqVlqT8eok1DCBYpoEq8XnAl3NRaBNPW0eT5zPmWXGst1nWYPcGev0D8cDEjvAK9a8j0+2DAAfJarIVjhiwXaKxZc6qeAH7cs97Bb7247Lo69k49KuBbfb51BThq+bHK/c8CxUlcuN329LG5siUeFlJIYXr7IyB4YA0HMtkC1x+2eQXCeBxe5LIM7KD0IJ7zDODr9YCaJejYBL1E4zlyjxqE6s01ACgk+9HyA7Gte+gRhyh8VTo4F5y/CItsMZksEN7GrFBJg+czC+BTNKrv+b781Gbj+5XLU3yWmu0P/R4XRD7s01r/kW/H762PYVHV2ai0stJP6n7cfOjzV1YFrUFpFTRCFNWVmElC4SI094DIdzHDRLRkMJzyFAHpGEqRyZHYezli5ff1GD9m6k/LezGMMo9d4AAHOesmfZrT4MqOaKqTmvODsaLLtQNSRnlh1amILfIkvQ4IkFWxx7uPEzzI8YMQMdQCMAWWGc084PZi2smKVhzfbt0m2vSADklkA7/HrTgE80gMSpnlzXParl55gXpaLVXkYBsCYzIFUzhAZbHwrd/pdku8CAj2cfVHRgrFoCVLtyS/CRu/ODEA76XzB6ahI/+VoZz6mIab16xc/P1JK7mjRyhEaBNueGfWs3Kzt2h25yvHg5/SuHhl1PBd7tJeVKjkZtTctswa5/y3/Qnv9/nr3dqKSBcQeWYve9EB289BhjxmpWx8pJP+RbBdgZaD3rHIZi+UOprwnTjni34++ZSwLivGblvZ9kWpUnLEZO1PKygfz2xXv+Qye5W0wDo9zrUK6ir+Ox+jWwSivelkzYVnvjhy4jwRAuL477Qwmgms9Yh9T6f6qM+obzuTiLxmR2EfK9WBVORvEO6oFLTDRhBAIC+FlMjr+degFWbuEMY0d96tt8s6vV4+JdTx0bfzQqmCdYvYCMXQvO/7wgaPTzxl3qI8Dgq7paWEpgW8Wv/ElkPV+amxsoIBdmzIlRi318ol3clK2/5FhNkrG+6vK2GgBnpvgNbug7iie9JCrvGY3wtE5Lq8vJhYK3y/EqbNNzTSmVhhCIpM+vsSQ6eUTBaP20nRbYtB/g7xRbmWooMEmoU3CAChI6JJQpWBrB13fDTEvK1zTLJZh6Kb+/n6ayXBwmLmgsWnXZMEDTUM1x+E8uW1Zx1eYx7t0WR5XRLY/jxsNR/VFTkedjxMk0x5vP3PKaXki5kS3ZPt7WhGMo6zW74DLEijiW0vhSXIaO8GuY7vGoqWb0+XQHq/RYkxwcn4OAmWp9MRczaHy5i7PRzPpdBL5GVwfAw1mgb7TZJFAhsiwcJq6JCCHqAuu1IXz5bIviPJ0IkRg/NXN202X34EwW40WguIz07wYonn0NdpgAPUq4/6NLbqUWwZOscaQQ+3CpsACGKqSyaYWghLRv9TOJXvDMYJRGuJ+ehi0kfYpi+EL56iLcbhtKnqSb4l/RX046eWjn2Q8kERZ0hZdMAqN8r4i2saJgknE6z0/0+Yr4NrMJwXp7VkXJiNJ0rWRgSRKdjraF6elBEWaTVymKBEduM3WNlxtlEUhkLzlKll83GSRsuxgQskmc0REob3YkdignLdS4yhJEcMJAFXgXy1WEJBpNQfFLZvDqTt1RwED2nWzImgEoq5rwpnlSU5Lc21EnO8o9VZsBYM3REw6juyT5zVoLEkRUL7Fqn/Vp/5tpp+tXDcom1mu1AjxUgkeoF4XU72oBuu86W0WwjgouaDo5FLdnPFg+sKt2OwJ1Mka3Hnt8IpWgM8xgtKxeeCflTNz/jH9yR3qmIbZNmLKDYMqKStG0IS1Yh/AM9ZXi+sJnLhLdCUzqs36yCMEX92g1boxZHllIs5onx+M3Sn/fEvgn81iJC8c94Zj//A0CgEPc6wKjOdaW3WvwTfZR7kaenoR4x5pC8KQXhog/dsW7+jN7ksgTaa9v/zKL+E+bqW1+boSnEOr2m+tRPVFoxS/Cjv+z/q9/57UsvN9M9bSN2sPLIAt5UqPBoFPfk3+zgqc8NjBuXaefEPxP2CZCwPFBQmKN4KJ1y+8gEiDUPHxqbVoA28ZdmXPUEID9DGKrnAnu9cfiRgkcA3UXKHALrXiCNn51I6WHYoXaxP0IL7OMaVOq2yL1IR9PZv9xsKlZkq7NSjyFUIFHJcRF11PauVAvHCoKMGmb9i6ONpRV3F9lEmMDB0lbZ/iBN+dfxyw0fRag6GH/vyGVZOIVPNW62esgqaBQ62CMwZnzZ36T5d4ZYoVmuVCG5kSSwkLax5tCpS0aI7+hK9+fNd5WskWwbxznI5o7mPKUIg8QI8GSaxZyeDAiK/CwTsO1G8JfnJfvmm02Fm8NXG9UxZ6kG8eMcz/L9DJHz73vS5tkrW36MGM8QB/gCmCxwYce4vBhtWuyARKQ3JAG6IUROoNOPaQuBuMFZweN8ap6Wr+wJ8vp/CvUlcTFgDclrH+e0ACPH1xwqBNDB/RoFbMT7bJFEtABUagQfKo6GyoMw2VOxhzdWgRl8GBk0USHqura2msl3W+1AeQKsYCiqAuslOyb2wIevDCpzYgjTYN0qhUesF1eHOqhPIev/KSU2J22SA+28SncsAkSgLSxUnFKN+88y7It8SgM64j1wepOgpEnZUGLvLyrn3qCSOj8EBkxF12yF7R92brUb0HqiytuyrMAr79D5El7iMFd4fRjcRzuRnlfBh97Qk0zZhcRMBhTczdjbW6jqhkvIzc84RJmVoSUNAY4XZaim7L/curLy4umwo4VhFxRqfzkVO2yPfS4ZEcDF0i5vr5DxxkvqLMI/Zrcyx0CvwLawYHFB8LBDYj8YKRWIp/nwPe+nUkGiJJb1CDsWlAGbxiSlFNHwRypqC7VgTlG5CdvCl9mQv0ipKYcEEMQ2UufO73Rt15BSUqcJABsKC9sEH8tzeDeyXS5qFDq4VgEZYjlcfRJ7d6vy88l/GUlX2EZHSmbpzZ/BeWnpwH9kez+nL5iEhWDxVYI46EEjoy9YKbBFutAeLkacCx7EBVyNaHwfPIwpwpixKFUzZJW3C9dz+BVm2ql3Y7Ao+kwP9sySmeaUF7L2bdh61giAzCyjLgrVQiqep9tfljGBk6CzhTE/Tp9cBXd5bzkWP7fBm3oEuZN81opfGZYKZNDRqtxu3MveSwKZT5KWoz9Mf2D54U1bEZ/gRym6za6K4bHGycVq6NdZUaTWdTVoAECdlzaamkmC879ajLWhUdsxbHET5v9FRK1zAaIRzQshprld3qRFd6sXrRcGV2ewaqTBBvG3gTPqlqew2H7+BfBsUIzyTv+LnWIcVqmVArBvAPZJ1UYoVdaIMrhp7KrtRPkWurWU+63zH+1qR2e70adBEfQ+JKsPTuBqoTbG2BdbQcUKBZLrsPw7FF0rdbTtMf/Zb6s+CASJvSOHfv54Vidf0+8OJM+pnAJPxJERGRwYM6elfp902bYT+8UgCqgJ03g8a/1NpH2zeAtPcDB/YHV6qe8gCCQY8oP1gvQo5rrU1bXu4pnTknxqqZB6HfWtFlThFGAfPTWLA1ctyEQjzbxzz64dmhS0vHl30OEd3NLPIWPEEUJRGgaSGp9UL7jbyEh+D8Pf2WI0m555Bzoeh376AybYfqh71Kc94jPm8mwb4j9iap9NzeqthshA5onjN5utLiVOF9qLkEqHZzitZARCLDkGQwXdaNooBpFk9xNAxyOZTx6qX0vbqOOGVNUs+4GFlQyFvIRcfORboFdgABU7q9hGKqHGhOv64Kou1KgBVsmjbVkZ12A5zgI5J7phacvRAbCYBDK9Vb61/xoHp/ifo/cHfmd4YzMFC6pN8psKhGdiWD1uQrdmBljmjcYQ+dZYn6ewrm5UqYO1q2kKl2XEfe68CLESKzhTyt00o67b+JZ4622AQdCdSfVrZrVaELLIQPKSsP/LjIfIGqK6U2P3cKBDjDpXJI+kHZcNNi4RZ3jqs5Ci/+7yIMcvhpFjSi27o0KMKumlraJPRtemNDlpYZcKHcgHfIAq2a4gzw8NDRtXdkPt/xalhbaKe5ppGwq04tZm1do1gr0a0QhBjARtx8yxrWAvuPngV7tyWhDeD/c8/3rWFghFAaHc4YevYBz50pXFhL7yeDj6glsHrA9bKYpGP0wpJFjvIzXyMJ8MZBWotdFmCBQAHo/IILD+kgCQNkrivYXiQ6/mnvUirEqvu0SLeOMw0BpD40AsoPEnAZogpIj+P3fMfkcW2JGksGXjp56DEnEK3jXZk0kqPQHPEtai+zx9q8tv+HN5z8NkSBdNnHCbdHaKiFdj1bgD5osEFhoRvkN9cBQI+bfpMk/zx8QpZ+exDEFCieecoF4v+qEMu4L67eZiNWq4kalcLtepmO5ZPt+DnVIqVcYfPZNbhXoK3lTHf4ANAg0hUTZRJ0K0peBXokYicd/m0EEcqgaYeH0Haav8dChvUDEdtnBAZ1KUByKD+Oi5z82RIh5Qa+RCDZQAoEW8ExtMDJqdD/XLTSxrFoas2YkPe1go7rM2bEYoEXY0FOrMOAYTPgyOvM1Af8t5DFBtt4RIj5VC7me49M3QtSECS3EuYc2Dt3irD0pAxmzai7lw7GxmBxlKVYVreKGYDrdeYF3ELlEqUChKJJztsa6Q82JJAsBJNbSKJrSkMJTLvoKFSSsG/dUVIxHXupv9HWcoAXM7pJ5R8JPienCs8Yvfd6m1JLJbaTB9aR2wHGDd5UtCZAdQ/rGbjmiJrFY39xVpK7DZiQhT+JQvGi0dSufyXHFkeyqbX+EPfpOncXMXNTaYF+ysXZmYGt5hK0J3p/LJxFokRopK3kzc3is+szQ5SBFtUb1MOk1RA/C7c3ICFLh9irVg71f2NpfVzu6D6MxuIYxE3VTWi87wg1Wx5Tn9rv6vw4Aey0MLY30gg4jwxX7yvUG97IVk3A8CSswiUC9W+fIsdae+eS8G4VC/2SZ6xn/kv8bb24V2HmnZ+lm2lG3ag8on0HWvg3ApOTJqO90kbMV1iGA3AvvI/c4I5eYssXIEX/4gTcKq2+W86hYvBK6gaZiIo7OBzChPZAG4itQCDQ9eBt2OwLJaQwBRdm6r2p/LHH+wyi8bG5kvmL4GrENZbcV9SiCOTemf9LA13v1MAmhWwWWEVpNVKas69z7dtDKf5CvFOSkyqXgKbiTHO56I7b8aRSoI+qs5o3Sb/9a5Ciy0EZoQwbl5YMQoLMbNqFE72SJ6GBw8OhA3ISGRqdps/voEloX0k6E2yt6MubdVB2aBlXTnOc/bF466/pY7OktwctXU8tbMcQRDDCf/4SwwB9wJSXlcV8zImJ7zMZe5wU4aZ1voA0H2TXgL9czrHRsV+mgAD1IT/tOSc9BPq7U9xxk5R3VrIEQoWduJEP+wip3ABDA4US3yoWBFFBjvqOD8K4H9I9nr0QklFS3ycGAAWLmjkOcHDSrq/UqUG/i+TwjYBqfuDoT3t2eCWzJdiQ+qq6tR2BynO1CxDUafokS1IlnhyTCsQLsSvEBJgUlu6G6PBVUL8lisLn0gN99BIJ6nZXUg14HJsnuhGFKlKoFOeIKwLtEJH4y+ImM/EB+7qPvSMrA8SsYGXscx4eOaNFPmgmLcevm/1ut44OWrRmwSNz8AaMxydh+A782lp1NYC8isFze9IJZw0boQKw/BBn/j4ZMv0/i+qOaLz0M6MnJ50Xfc6od47TjEpT7JcDP6DLOlzfrdialoT3i+RRdop51HRIGsf24EUZMe/44hGUXT74Bb5DSadwUS1tYyEBXmc8Xsk3ZqXHq0A7/iGt/8sx6f6/DETDZLV5qWqdhKlGOZW1ZiqIbwYyeKO1BLth/n/R2jCCF+n1Ziw7hILnJzEXUPMk9wwWi/QKjLt5bSHAYhqxp9qwjIcOZBbCY/1jHE0pTQsgzV3iWhSB+1abuxEDHQft8LuAHKGR2et1OkZvPvCDSGr7Esmgy0HENae2PUfpfCgXhGeQvcy+Fp3duGCrOVPWHFfVfsiWafwfdbO29yNop3E4MbgnHCEXjro0i453TR44FcrkC2XDnGZk4ht8jsr9ngSatRcKXhomIxiIeUMO5KDyErWd8dzsE6b2HYara8TBI/27cS+OhqSQJhKaP/Z0h03PzHQTq9pZ2NDKP5eF8/h24k1h/ASrp4JfHHoAPlzM+zaR7TnlEwF+4f6O+9jl6hhU8kYBvXwD9eFZ312GIUON4VZxGtym8xFC/dLACISD2f8UO5FUd/wTur+xtt2w35wjB11fneLHnptqthFuQf8MPQaRFU9TecaVdsmdh2UFDtr1mIfqOrTJp0AcM+G5PyVGLgha3jpOu8aTZrH4jR1vbtU2hCDLHvS8WnCqxqVnWgXURmHR0WauowrDaL5H+7fr2dzFzvd+Gc8KUd0PstHztAC7Jykll6ekVgCYYIsGW6reHN75mtiFWQznNfFaqjgo7uGqADMe1BWJlqowEcnbRCMuCY2GReDsz1X/+OaJ16kIa6XtAuUK7vZB6qCmasqFA20hraJPZ3LmINXNOn/AKmwAAAAAVfGrckRV1cHBZBE1vK6SleV7Rb33S8H3R9pHYKwcYeEA9gSSaPTRM6m/sM07k3brKLyTWvIGTjostoSwlURRGd8XpXw669ePdXL6zHHLBa3XZyjW+N7CaP+qmEE+QH5c2/ONFAaoGq8UN4ajYgCSPcK4LOWUU5DGAXTrO20pD5MgFljIqjLGoSGyuqvX2jXubZJHgbZEexvX5WXgBIgvjnh9oHyA0ZGnocx5VULRGpdqScyNnKwTmeYBnkgeQytlBn00G+ySeOv0a+ZQ0PNQmnYuT6b5YKyf5oSRLEdHoEhI32iiov0HQGPVXldi/oADVecqE+DfMAAAAA=" alt="Los Pollos Hermanos" width="160" height="160">
+        </div>
+        <div class="restaurant-name">LOS POLLOS HERMANOS</div>
+        <div class="tagline">PATTAYA</div>
+
+        <div class="order-section">
+            <a href="#" class="btn-menu-hero" data-i18n="menu_hero">
+                <svg viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5a4.008 4.008 0 000 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg>
+                See our menu
+            </a>
+            <div class="aztec-divider">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
+            <a href="#" class="btn-grab">
+                <img class="logo-img" src="data:image/webp;base64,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" alt="GrabFood">
+                <span class="neon-order" data-i18n="grab_btn">Order Now</span>
+            </a>
+    </div>
+
+    <div class="content">
+        <div class="aztec-divider">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
+
+        <div class="review-card">
+            <div class="review-badge">-10%</div>
+            <div class="review-title" data-i18n="review_title">RATE US <span style="font-family:'Open Sans',sans-serif">&amp;</span> GET 10% OFF!</div>
+                <div class="review-text" data-i18n="offer_text">Leave a Google review and enjoy 10% off your bill!</div>
+                <div class="review-note" data-i18n="review_note">* Dine-in only</div>
+                <a href="https://g.page/r/CS8g85FAv_sYEBM/review" target="_blank" class="review-cta">
+                    <span class="cta-google">
+                        <span class="cta-google-name"><span class="g-letter g-blue">G</span><span class="g-letter g-red">o</span><span class="g-letter g-yellow">o</span><span class="g-letter g-blue">g</span><span class="g-letter g-green">l</span><span class="g-letter g-red">e</span></span>
+                        <span class="cta-stars">★★★★★</span>
+                    </span>
+                    <span class="cta-sep"></span>
+                    <span class="cta-label" data-i18n="review_btn">Leave a review</span>
+                </a>
+        </div>
+        <div class="aztec-divider">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
+
+        <div class="divider"><span>&#128020;</span></div>
+        <div class="section-title" data-i18n="follow_title">FOLLOW US!</div>
+
+        <div class="social-grid">
+            <a href="https://www.instagram.com/lospolloshermanospattaya/" target="_blank" class="social-icon icon-instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61573670199032" target="_blank" class="social-icon icon-facebook">
+                <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@lospolloshermanospattaya" target="_blank" class="social-icon icon-tiktok">
+                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+            <a href="https://line.me/ti/p/Nf7xVHBN4s" target="_blank" class="social-icon icon-line">
+                <svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <a href="https://www.google.com/maps/place/Los+pollos+hermanos+pattaya/@12.9114266,100.8660525,17z" target="_blank" class="address-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#C62828"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        354/419 Phra Tam Nak 6, Pattaya City
+    </a>
+
+    <div class="footer">
+        <p>Los Pollos Hermanos — Pattaya</p>
+        <p style="margin-top:4px" data-i18n="hours">Open daily 17:00 - 02:00</p>
+    </div>
+
+    <script>
+        const T={
+            en:{menu_hero:"See our menu",grab_btn:"Order Now",foodpanda_btn:"Order on FoodPanda \U0001F43C",review_phrase:"Your opinion matters to us!",review_title:"RATE US & GET 10% OFF!",review_btn:"Leave a review",offer_text:"Leave a Google review and enjoy 10% off your bill!",follow_title:"FOLLOW US!",review_note:"* Dine-in only",hours:"Open daily 17:00 - 02:00",swipe_hint:"← SWIPE →",menu_title:"OUR MENU",cat_plats:"Our Mains",sides_title_plats:"Sides (extra)",side_plats_0:"Fries",side_plats_1:"Salad",side_plats_2:"Pasta",side_plats_3:"Rice",side_plats_4:"Mushroom sauce",desc_plats_0:"Walter White's daily protein hit. Simple, solid, no compromise.",item_plats_0:"Beef steak",desc_plats_1:"Crispy like one of Mike's perfect plans. Never disappoints.",item_plats_1:"Cordon bleu",desc_plats_2:"Mushrooms, yes — the right ones. Zero risk, full flavour.",item_plats_2:"Forest escalope",desc_plats_3:"Gus Fring's bestseller. Green like... let's say, an Albuquerque sunset.",item_plats_3:"Half chicken green sauce",cat_burgers:"Our Burgers",desc_burgers_0:"The timeless classic. Solid like Heisenberg's empire.",item_burgers_0:"Hamburger",desc_burgers_1:"Signed Los Pollos Hermanos, of course. The recipe that changed everything.",item_burgers_1:"Chicken Burger",desc_burgers_2:"Premium 99.1% pure. You know what we're talking about.",item_burgers_2:"Wagyu Burger",cat_pates:"Our Pasta",desc_pates_0:"Red like one of Tuco's bad decisions. But way better taste.",item_pates_0:"Bolognese",desc_pates_1:"Creamy like a flawless Saul Goodman plan. 'Better Call Saul'.",item_pates_1:"Carbonara",desc_pates_2:"Spicy like Jesse mid-argument. 'Yeah, bitch!'",item_pates_2:"Arrabiata",desc_pates_3:"Soft, safe mushrooms. Nothing to do with the lab, promise.",item_pates_3:"Forestière",cat_petite:"Our Snacks",desc_petite_0:"Perfect for a quiet meeting at the Crossroads Motel.",item_petite_0:"Fries",desc_petite_1:"Six crispy wings. As addictive as the Madrigal empire.",item_petite_1:"Wings (x6)",desc_petite_2:"Los Pollos Hermanos, obviously. It's in the name.",item_petite_2:"Nuggets (x6)",desc_petite_3:"Tender like Jesse's heart for Brock.",item_petite_3:"Tenders (x6)",cat_desserts:"Our Desserts",desc_desserts_0:"Italian, creamy, mysterious. Like Lalo Salamanca.",item_desserts_0:"Tiramisu",desc_desserts_1:"Solid and reassuring like one of Saul's alibis. You'll love it.",item_desserts_1:"Cheesecake",desc_desserts_2:"Molten chocolate. As smooth as a well-oiled operation.",item_desserts_2:"Fondant",cat_milkshakes:"Our Milkshakes",desc_milkshakes_0:"Pink like the teddy bear that changed everything.",item_milkshakes_0:"Strawberry",desc_milkshakes_1:"Sweet and nostalgic like a Skyler memory.",item_milkshakes_1:"Banana",desc_milkshakes_2:"Black like Heisenberg's hat. Respect.",item_milkshakes_2:"Chocolate",desc_milkshakes_3:"Berry red — not blood red, promise.",item_milkshakes_3:"Red berries",desc_milkshakes_4:"Sweet and unsuspecting. Exactly like Walt before Season 1.",item_milkshakes_4:"Vanilla speculoos",cat_smoothies:"Our Smoothies",desc_smoothies_0:"Neon green. Direct lab inspiration (the healthy version).",item_smoothies_0:"Kiwi",desc_smoothies_1:"Los Pollos yellow. The official house colour.",item_smoothies_1:"Mango",desc_smoothies_2:"Full vitamins, zero shady additives. Guaranteed.",item_smoothies_2:"Strawberry",desc_smoothies_3:"The citrus that gives Jesse his pep. 'Science, bitch!'",item_smoothies_3:"Orange",cat_jus:"Our Juices",desc_jus_0:"Classic and honest. Like Hank Schrader on a Sunday.",item_jus_0:"Apple",desc_jus_1:"Full vitamins to stay awake through those long nights.",item_jus_1:"Orange",desc_jus_2:"Exotic like a getaway to Mexico.",item_jus_2:"Pineapple",cat_softs:"Our Drinks",item_softs_0:"Coca-Cola",item_softs_1:"Coca-Cola Zero",item_softs_2:"Ice Tea",item_softs_3:"Fanta",item_softs_4:"Still water",item_softs_5:"Sparkling water"},
+            th:{menu_hero:"\u0E14\u0E39\u0E40\u0E21\u0E19\u0E39",grab_btn:"\u0E2A\u0E31\u0E48\u0E07\u0E40\u0E25\u0E22",foodpanda_btn:"\u0E2A\u0E31\u0E48\u0E07\u0E40\u0E25\u0E22\u0E1A\u0E19 FoodPanda \U0001F43C",review_phrase:"\u0E04\u0E27\u0E32\u0E21\u0E04\u0E34\u0E14\u0E40\u0E2B\u0E47\u0E19\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13\u0E21\u0E35\u0E04\u0E48\u0E32\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E23\u0E32!",review_title:"\u0E23\u0E35\u0E27\u0E34\u0E27\u0E25\u0E38\u0E49\u0E19 \u0E25\u0E14 10%!",review_btn:"\u0E43\u0E2B\u0E49\u0E04\u0E30\u0E41\u0E19\u0E19",offer_text:"\u0E23\u0E35\u0E27\u0E34\u0E27\u0E40\u0E23\u0E32\u0E1A\u0E19 Google \u0E23\u0E31\u0E1A\u0E2A\u0E48\u0E27\u0E19\u0E25\u0E14 10%!",follow_title:"\u0E15\u0E34\u0E14\u0E15\u0E32\u0E21\u0E40\u0E23\u0E32!",review_note:"* \u0E40\u0E09\u0E1E\u0E32\u0E30\u0E17\u0E32\u0E19\u0E17\u0E35\u0E48\u0E23\u0E49\u0E32\u0E19",hours:"\u0E40\u0E1B\u0E34\u0E14\u0E17\u0E38\u0E01\u0E27\u0E31\u0E19 17:00 - 02:00",swipe_hint:"← ปัด →",menu_title:"เมนูของเรา",cat_plats:"จานหลักของเรา",sides_title_plats:"เครื่องเคียง (เพิ่ม)",side_plats_0:"เฟรนช์ฟรายส์",side_plats_1:"สลัด",side_plats_2:"พาสต้า",side_plats_3:"ข้าว",side_plats_4:"ซอสเห็ด",desc_plats_0:"โปรตีนประจำวันของวอลเตอร์ ไวท์ เรียบง่าย หนักแน่น ไม่มีข้อต่อรอง",item_plats_0:"สเต็กเนื้อบด",desc_plats_1:"กรอบเหมือนแผนสมบูรณ์แบบของไมค์ เออร์แมนเทราท์ ไม่เคยผิดหวัง",item_plats_1:"กอร์ดอง เบลอ",desc_plats_2:"เห็ดก็ใช่ — แต่เป็นชนิดที่ถูกต้อง ไม่มีความเสี่ยง มีแต่รสชาติ",item_plats_2:"เอสคาโลปเห็ด",desc_plats_3:"เมนูขายดีของกัส ฟริง เขียวเหมือน… เอาเป็นว่า พระอาทิตย์ตกที่อัลบูเคอร์คี",item_plats_3:"ครึ่งตัวไก่ซอสเขียว",cat_burgers:"เบอร์เกอร์ของเรา",desc_burgers_0:"คลาสสิกเหนือกาลเวลา แข็งแกร่งเหมือนอาณาจักรไฮเซนเบิร์ก",item_burgers_0:"แฮมเบอร์เกอร์",desc_burgers_1:"ลงชื่อ Los Pollos Hermanos แน่นอน สูตรที่เปลี่ยนทุกอย่าง",item_burgers_1:"เบอร์เกอร์ไก่",desc_burgers_2:"พรีเมียมบริสุทธิ์ 99.1% รู้แล้วว่าเรากำลังพูดถึงอะไร",item_burgers_2:"เบอร์เกอร์วากิว",cat_pates:"พาสต้าของเรา",desc_pates_0:"แดงเหมือนการตัดสินใจแย่ๆ ของทูโก้ แต่อร่อยกว่ามาก",item_pates_0:"สปาเกตตีโบโลเนส",desc_pates_1:"ครีมมี่เหมือนแผนไร้ที่ติของซอล กู๊ดแมน «Better Call Saul»",item_pates_1:"คาร์โบนาร่า",desc_pates_2:"เผ็ดเหมือนเจสซี่ตอนกำลังด่า «Yeah, bitch!»",item_pates_2:"อาราเบียต้า",desc_pates_3:"เห็ดนุ่มและปลอดภัย สัญญา ไม่เกี่ยวกับห้องแล็บ",item_pates_3:"ฟอเรสติแยร์",cat_petite:"ของทานเล่นของเรา",desc_petite_0:"เหมาะสำหรับการประชุมเงียบๆ ที่ Crossroads Motel",item_petite_0:"เฟรนช์ฟรายส์",desc_petite_1:"ปีกไก่กรอบ 6 ชิ้น เสพติดเหมือนอาณาจักร Madrigal",item_petite_1:"ปีกไก่ (6 ชิ้น)",desc_petite_2:"Los Pollos Hermanos แน่นอน อยู่ในชื่ออยู่แล้ว",item_petite_2:"นักเก็ต (6 ชิ้น)",desc_petite_3:"นุ่มเหมือนหัวใจของเจสซี่ที่มีต่อบร็อค",item_petite_3:"เทนเดอร์ (6 ชิ้น)",cat_desserts:"ของหวานของเรา",desc_desserts_0:"อิตาเลียน ครีมมี่ ลึกลับ เหมือนลาโล ซาลามังก้า",item_desserts_0:"ทีรามิสุ",desc_desserts_1:"หนักแน่นและอุ่นใจเหมือนข้ออ้างของซอล คุณจะต้องหลงรัก",item_desserts_1:"ชีสเค้ก",desc_desserts_2:"ช็อกโกแลตลาวา เนียนเหมือนปฏิบัติการที่จัดการได้ลงตัว",item_desserts_2:"ฟองดองช็อกโกแลต",cat_milkshakes:"มิลค์เชคของเรา",desc_milkshakes_0:"ชมพูเหมือนตุ๊กตาหมีที่เปลี่ยนทุกอย่าง",item_milkshakes_0:"สตรอว์เบอร์รี",desc_milkshakes_1:"หวานและคิดถึงเหมือนความทรงจำของสกายเลอร์",item_milkshakes_1:"กล้วย",desc_milkshakes_2:"ดำเหมือนหมวกของไฮเซนเบิร์ก คารวะ",item_milkshakes_2:"ช็อกโกแลต",desc_milkshakes_3:"แดงเบอร์รี — ไม่ใช่แดงเลือด สัญญา",item_milkshakes_3:"เบอร์รีแดง",desc_milkshakes_4:"หวานและไม่น่าสงสัย เหมือนวอลต์ก่อนซีซั่น 1 เป๊ะ",item_milkshakes_4:"วานิลลาสเปคูลูส",cat_smoothies:"สมูทตี้ของเรา",desc_smoothies_0:"เขียวนีออน แรงบันดาลใจจากห้องแล็บโดยตรง (เวอร์ชั่นเพื่อสุขภาพ)",item_smoothies_0:"กีวี",desc_smoothies_1:"สีเหลือง Los Pollos สีประจำบ้านอย่างเป็นทางการ",item_smoothies_1:"มะม่วง",desc_smoothies_2:"วิตามินเต็มเปี่ยม ไม่มีสารเจือปนน่าสงสัย รับรอง",item_smoothies_2:"สตรอว์เบอร์รี",desc_smoothies_3:"ผลไม้ที่ให้พลังเจสซี่ «Science, bitch!»",item_smoothies_3:"ส้ม",cat_jus:"น้ำผลไม้ของเรา",desc_jus_0:"คลาสสิกและซื่อตรง เหมือนแฮงค์ ชเรเดอร์ในวันอาทิตย์",item_jus_0:"แอปเปิ้ล",desc_jus_1:"วิตามินเต็มเปี่ยม เพื่อตื่นตัวตลอดคืนอันยาวนาน",item_jus_1:"ส้ม",desc_jus_2:"แปลกใหม่เหมือนหลบหนีไปเม็กซิโก",item_jus_2:"สับปะรด",cat_softs:"เครื่องดื่มของเรา",item_softs_0:"โคคา-โคล่า",item_softs_1:"โคคา-โคล่า ซีโร่",item_softs_2:"ชาเย็น",item_softs_3:"แฟนต้า",item_softs_4:"น้ำแร่",item_softs_5:"น้ำโซดา"},
+            fr:{menu_hero:"Voir le menu",grab_btn:"Commander",foodpanda_btn:"Commander sur FoodPanda \U0001F43C",review_phrase:"Votre avis compte pour nous !",review_title:"1 AVIS = -10% SUR L'ADDITION !",review_btn:"Laisser un avis",offer_text:"Laissez un avis Google et profitez de -10% !",follow_title:"SUIVEZ-NOUS !",review_note:"* Sur place uniquement",hours:"Ouvert tous les jours 17h - 02h",swipe_hint:"← GLISSER →",menu_title:"NOTRE MENU",cat_plats:"Nos Plats",sides_title_plats:"Accompagnements en supplément",side_plats_0:"Frites",side_plats_1:"Salade",side_plats_2:"Pâtes",side_plats_3:"Riz",side_plats_4:"Sauce champignons",desc_plats_0:"La dose quotidienne de protéines de Walter White. Simple, solide, sans compromis.",item_plats_0:"Steak haché",desc_plats_1:"Croustillant comme un plan parfait de Mike Ehrmantraut. Jamais déçu.",item_plats_1:"Cordon bleu",desc_plats_2:"Des champignons, oui — mais les bons. Zéro risque, 100% plaisir.",item_plats_2:"Escalope forestière",desc_plats_3:"Le best-seller de Gus Fring. Vert comme... disons, un coucher de soleil à Albuquerque.",item_plats_3:"Demi-poulet sauce verte",cat_burgers:"Nos Burgers",desc_burgers_0:"Le classique intemporel. Solide comme l'empire d'Heisenberg.",item_burgers_0:"Hamburger",desc_burgers_1:"Signé Los Pollos Hermanos, bien sûr. La recette qui a tout changé.",item_burgers_1:"Chicken Burger",desc_burgers_2:"Premium à 99,1% de pureté. Tu sais de quoi on parle.",item_burgers_2:"Wagyu Burger",cat_pates:"Nos Pâtes",desc_pates_0:"Rouge comme une mauvaise décision de Tuco. Mais tellement meilleur goût.",item_pates_0:"Bolognaise",desc_pates_1:"Crémeuse comme un plan sans faille signé Saul Goodman. « Better Call Saul ».",item_pates_1:"Carbonara",desc_pates_2:"Piquant comme Jesse en pleine engueulade. « Yeah, bitch! »",item_pates_2:"Arrabiata",desc_pates_3:"Champignons doux et sûrs. Promis, rien à voir avec le labo.",item_pates_3:"Forestière",cat_petite:"Nos Snacks",desc_petite_0:"Parfaites pour une réunion discrète au Crossroads Motel.",item_petite_0:"Frites",desc_petite_1:"Six ailes croustillantes. Aussi addictives que l'empire Madrigal.",item_petite_1:"Wings (x6)",desc_petite_2:"Los Pollos Hermanos, évidemment. C'est dans le nom.",item_petite_2:"Nuggets (x6)",desc_petite_3:"Tendres comme le cœur de Jesse pour Brock.",item_petite_3:"Tenders (x6)",cat_desserts:"Nos Desserts",desc_desserts_0:"Italien, crémeux, mystérieux. Comme Lalo Salamanca.",item_desserts_0:"Tiramisu",desc_desserts_1:"Solide et rassurant comme un alibi de Saul. Tu vas adorer.",item_desserts_1:"Cheesecake",desc_desserts_2:"Chocolat coulant. Aussi lisse qu'une opération bien huilée.",item_desserts_2:"Fondant",cat_milkshakes:"Nos Milkshakes",desc_milkshakes_0:"Rose comme l'ours en peluche qui a tout changé.",item_milkshakes_0:"Fraise",desc_milkshakes_1:"Doux et nostalgique comme un souvenir de Skyler.",item_milkshakes_1:"Banane",desc_milkshakes_2:"Noir comme le chapeau d'Heisenberg. Respect.",item_milkshakes_2:"Chocolat",desc_milkshakes_3:"Rouge baie — pas rouge sang, promis.",item_milkshakes_3:"Fruits rouges",desc_milkshakes_4:"Sucré et insoupçonné. Exactement comme Walt avant saison 1.",item_milkshakes_4:"Vanille spéculos",cat_smoothies:"Nos Smoothies",desc_smoothies_0:"Vert fluo. Inspiration directe du labo (la version saine).",item_smoothies_0:"Kiwi",desc_smoothies_1:"Jaune Los Pollos. La couleur officielle de la maison.",item_smoothies_1:"Mangue",desc_smoothies_2:"Pleine vitamines, zéro additif douteux. Garanti.",item_smoothies_2:"Fraise",desc_smoothies_3:"L'agrume qui donne du peps à Jesse. « Science, bitch! »",item_smoothies_3:"Orange",cat_jus:"Nos Jus",desc_jus_0:"Classique et honnête. Comme Hank Schrader un dimanche.",item_jus_0:"Pomme",desc_jus_1:"Full vitamines pour tenir éveillé pendant les nuits blanches.",item_jus_1:"Orange",desc_jus_2:"Exotique comme une cavale au Mexique.",item_jus_2:"Ananas",cat_softs:"Nos Boissons",item_softs_0:"Coca-Cola",item_softs_1:"Coca-Cola Zero",item_softs_2:"Ice Tea",item_softs_3:"Fanta",item_softs_4:"Eau minérale",item_softs_5:"Eau pétillante"},
+            ru:{menu_hero:"\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u043C\u0435\u043D\u044E",grab_btn:"\u0417\u0430\u043A\u0430\u0437\u0430\u0442\u044C",foodpanda_btn:"\u0417\u0430\u043A\u0430\u0437\u0430\u0442\u044C \u043D\u0430 FoodPanda \U0001F43C",review_phrase:"\u0412\u0430\u0448\u0435 \u043C\u043D\u0435\u043D\u0438\u0435 \u0432\u0430\u0436\u043D\u043E \u0434\u043B\u044F \u043D\u0430\u0441!",review_title:"\u041E\u0422\u0417\u042B\u0412 = \u0421\u041A\u0418\u0414\u041A\u0410 10%!",review_btn:"\u041E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043E\u0442\u0437\u044B\u0432",offer_text:"\u041E\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u043E\u0442\u0437\u044B\u0432 \u0432 Google \u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u0435 \u0441\u043A\u0438\u0434\u043A\u0443 10%!",follow_title:"\u041F\u041E\u0414\u041F\u0418\u0421\u042B\u0412\u0410\u0419\u0422\u0415\u0421\u042C!",review_note:"* \u0422\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0433\u043E\u0441\u0442\u0435\u0439 \u0437\u0430\u043B\u0430",hours:"\u041E\u0442\u043A\u0440\u044B\u0442\u043E \u0435\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u043E 17:00 - 02:00",swipe_hint:"← СВАЙП →",menu_title:"НАШЕ МЕНЮ",cat_plats:"Наши блюда",sides_title_plats:"Гарниры (доп.)",side_plats_0:"Картофель фри",side_plats_1:"Салат",side_plats_2:"Паста",side_plats_3:"Рис",side_plats_4:"Грибной соус",desc_plats_0:"Ежедневная доза белка Уолтера Уайта. Просто, надёжно, без компромиссов.",item_plats_0:"Рубленый стейк",desc_plats_1:"Хрустящий, как идеальный план Майка Эрмантраута. Никогда не разочаровывает.",item_plats_1:"Кордон блю",desc_plats_2:"Грибы, да — но правильные. Никакого риска, только вкус.",item_plats_2:"Эскалоп с грибами",desc_plats_3:"Бестселлер Гуса Фринга. Зелёный, как… скажем, закат в Альбукерке.",item_plats_3:"Полкурицы с зелёным соусом",cat_burgers:"Наши бургеры",desc_burgers_0:"Вечная классика. Крепкая, как империя Хайзенберга.",item_burgers_0:"Гамбургер",desc_burgers_1:"Фирменный Los Pollos Hermanos, разумеется. Рецепт, который всё изменил.",item_burgers_1:"Куриный бургер",desc_burgers_2:"Премиум 99,1% чистоты. Ты знаешь, о чём речь.",item_burgers_2:"Бургер Вагю",cat_pates:"Наша паста",desc_pates_0:"Красный, как одно из плохих решений Туко. Только намного вкуснее.",item_pates_0:"Болоньезе",desc_pates_1:"Кремовая, как безупречный план Сола Гудмана. «Better Call Saul».",item_pates_1:"Карбонара",desc_pates_2:"Острая, как Джесси в разгаре спора. «Yeah, bitch!»",item_pates_2:"Аррабиата",desc_pates_3:"Нежные, безопасные грибы. Обещаем — с лабораторией не связаны.",item_pates_3:"Форестьер",cat_petite:"Наши закуски",desc_petite_0:"Идеально для тихой встречи в мотеле Crossroads.",item_petite_0:"Картофель фри",desc_petite_1:"Шесть хрустящих крылышек. Вызывают привыкание, как империя Madrigal.",item_petite_1:"Крылышки (6 шт.)",desc_petite_2:"Los Pollos Hermanos, очевидно. Это в самом названии.",item_petite_2:"Наггетсы (6 шт.)",desc_petite_3:"Нежные, как сердце Джесси к Броку.",item_petite_3:"Тендерсы (6 шт.)",cat_desserts:"Наши десерты",desc_desserts_0:"Итальянский, кремовый, загадочный. Как Лало Саламанка.",item_desserts_0:"Тирамису",desc_desserts_1:"Надёжный и успокаивающий, как алиби Сола. Тебе понравится.",item_desserts_1:"Чизкейк",desc_desserts_2:"Тёкущий шоколад. Гладкий, как хорошо налаженная операция.",item_desserts_2:"Фондан",cat_milkshakes:"Наши коктейли",desc_milkshakes_0:"Розовый, как плюшевый медведь, который всё изменил.",item_milkshakes_0:"Клубничный",desc_milkshakes_1:"Сладкий и ностальгичный, как воспоминание о Скайлер.",item_milkshakes_1:"Банановый",desc_milkshakes_2:"Чёрный, как шляпа Хайзенберга. Уважение.",item_milkshakes_2:"Шоколадный",desc_milkshakes_3:"Ягодно-красный — не кроваво-красный, обещаем.",item_milkshakes_3:"Красные ягоды",desc_milkshakes_4:"Сладкий и незаметный. Точь-в-точь как Уолт до первого сезона.",item_milkshakes_4:"Ваниль-спекулос",cat_smoothies:"Наши смузи",desc_smoothies_0:"Неоново-зелёный. Прямое вдохновение от лаборатории (здоровая версия).",item_smoothies_0:"Киви",desc_smoothies_1:"Жёлтый Los Pollos. Официальный цвет заведения.",item_smoothies_1:"Манго",desc_smoothies_2:"Полно витаминов, ноль сомнительных добавок. Гарантировано.",item_smoothies_2:"Клубника",desc_smoothies_3:"Цитрус, который заряжает Джесси. «Science, bitch!»",item_smoothies_3:"Апельсин",cat_jus:"Наши соки",desc_jus_0:"Классика и честность. Как Хэнк Шрейдер в воскресенье.",item_jus_0:"Яблочный",desc_jus_1:"Полно витаминов, чтобы не уснуть долгими ночами.",item_jus_1:"Апельсиновый",desc_jus_2:"Экзотичный, как побег в Мексику.",item_jus_2:"Ананасовый",cat_softs:"Наши напитки",item_softs_0:"Кока-Кола",item_softs_1:"Кока-Кола Зеро",item_softs_2:"Холодный чай",item_softs_3:"Фанта",item_softs_4:"Минеральная вода",item_softs_5:"Газированная вода"},
+            zh:{menu_hero:"\u67E5\u770B\u83DC\u5355",grab_btn:"\u7ACB\u5373\u8BA2\u8D2D",foodpanda_btn:"\u5728FoodPanda\u4E0A\u8BA2\u8D2D \U0001F43C",review_phrase:"\u60A8\u7684\u8BC4\u4EF7\u5BF9\u6211\u4EEC\u5F88\u91CD\u8981\uFF01",review_title:"\u8BC4\u4EF7 = 9\u6298\u4F18\u60E0\uFF01",review_btn:"\u7559\u4E0B\u8BC4\u4EF7",offer_text:"\u7559\u4E0BGoogle\u8BC4\u4EF7\uFF0C\u5373\u4EAB9\u6298\u4F18\u60E0\uFF01",follow_title:"\u5173\u6CE8\u6211\u4EEC\uFF01",review_note:"* \u4EC5\u9650\u5802\u98DF",hours:"\u6BCF\u5929\u8425\u4E1A 17:00 - 02:00",swipe_hint:"← 滑动 →",menu_title:"我们的菜单",cat_plats:"我们的主菜",sides_title_plats:"配菜（附加）",side_plats_0:"薯条",side_plats_1:"沙拉",side_plats_2:"意面",side_plats_3:"米饭",side_plats_4:"蘑菇酱",desc_plats_0:"沃尔特·怀特每日的蛋白质补充。简单、扎实、不妥协。",item_plats_0:"牛肉饼",desc_plats_1:"酥脆得像迈克·埃尔曼特劳特的完美计划。从不失望。",item_plats_1:"蓝带炸肉排",desc_plats_2:"没错,蘑菇 —— 但是对的那种。零风险,纯享美味。",item_plats_2:"蘑菇肉排",desc_plats_3:"古斯·弗林的招牌。青得像…… 就说是阿尔布开克的日落吧。",item_plats_3:"半只鸡配青酱",cat_burgers:"我们的汉堡",desc_burgers_0:"永恒的经典。像海森堡的帝国一样坚固。",item_burgers_0:"汉堡",desc_burgers_1:"当然是 Los Pollos Hermanos 招牌。改变一切的配方。",item_burgers_1:"鸡肉汉堡",desc_burgers_2:"99.1% 纯度的顶级。你懂的。",item_burgers_2:"和牛汉堡",cat_pates:"我们的意面",desc_pates_0:"红得像图科的一个错误决定。但味道好得多。",item_pates_0:"博洛尼亚肉酱意面",desc_pates_1:"奶香浓郁,像索尔·古德曼完美无缺的计划。「Better Call Saul」。",item_pates_1:"卡邦尼意面",desc_pates_2:"辣得像吵架中的杰西。「Yeah, bitch!」",item_pates_2:"香辣茄汁意面",desc_pates_3:"柔软安全的蘑菇。承诺,与实验室无关。",item_pates_3:"森林蘑菇意面",cat_petite:"我们的小食",desc_petite_0:"非常适合在 Crossroads Motel 低调见面。",item_petite_0:"薯条",desc_petite_1:"六只酥脆鸡翅。像 Madrigal 帝国一样令人上瘾。",item_petite_1:"鸡翅 (6 只)",desc_petite_2:"Los Pollos Hermanos,显然。名字里就有。",item_petite_2:"鸡块 (6 块)",desc_petite_3:"柔嫩得像杰西对布洛克的心。",item_petite_3:"鸡柳 (6 条)",cat_desserts:"我们的甜点",desc_desserts_0:"意大利式、奶香、神秘。就像拉罗·萨拉曼卡。",item_desserts_0:"提拉米苏",desc_desserts_1:"扎实又令人安心,像索尔的不在场证明。你会爱上它的。",item_desserts_1:"芝士蛋糕",desc_desserts_2:"流心巧克力。像精心策划的行动一样顺滑。",item_desserts_2:"熔岩巧克力",cat_milkshakes:"我们的奶昔",desc_milkshakes_0:"粉得像那只改变一切的泰迪熊。",item_milkshakes_0:"草莓奶昔",desc_milkshakes_1:"甜蜜怀旧,像关于斯凯勒的回忆。",item_milkshakes_1:"香蕉奶昔",desc_milkshakes_2:"黑得像海森堡的帽子。致敬。",item_milkshakes_2:"巧克力奶昔",desc_milkshakes_3:"浆果红 —— 不是血红,承诺。",item_milkshakes_3:"红莓奶昔",desc_milkshakes_4:"甜蜜而不引人注意。正如第一季之前的沃尔特。",item_milkshakes_4:"香草焦糖饼干奶昔",cat_smoothies:"我们的冰沙",desc_smoothies_0:"霓虹绿。直接来自实验室的灵感 (健康版)。",item_smoothies_0:"猕猴桃冰沙",desc_smoothies_1:"Los Pollos 黄。店里的官方色。",item_smoothies_1:"芒果冰沙",desc_smoothies_2:"满满维生素,零可疑添加剂。保证。",item_smoothies_2:"草莓冰沙",desc_smoothies_3:"给杰西提神的柑橘。「Science, bitch!」",item_smoothies_3:"橙子冰沙",cat_jus:"我们的果汁",desc_jus_0:"经典而诚实。像周日的汉克·施拉德。",item_jus_0:"苹果汁",desc_jus_1:"满满维生素,助你熬过漫漫长夜。",item_jus_1:"橙汁",desc_jus_2:"异国情调,像逃亡墨西哥。",item_jus_2:"菠萝汁",cat_softs:"我们的饮料",item_softs_0:"可口可乐",item_softs_1:"零度可口可乐",item_softs_2:"冰茶",item_softs_3:"芬达",item_softs_4:"矿泉水",item_softs_5:"气泡水"}
+        };
+        function setLang(l){
+            document.querySelectorAll('.flag-btn').forEach(b=>b.classList.remove('active'));
+            event.target.closest('.flag-btn').classList.add('active');
+            document.querySelectorAll('[data-i18n]').forEach(e=>{
+                const k=e.getAttribute('data-i18n');
+                if(T[l]&&T[l][k])e.textContent=T[l][k];
+            });
+            document.documentElement.lang=l;
+        }
+        (function(){
+            const b=(navigator.language||'en').substring(0,2).toLowerCase();
+            if(['en','th','fr','ru','zh'].includes(b))setLang(b);
+        })();
+    </script>
+
+    <!-- Floating WhatsApp + LINE -->
+    <div class="floating-contact">
+        <a href="https://wa.me/66815055933" target="_blank" class="floating-btn floating-whatsapp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://line.me/ti/p/Nf7xVHBN4s" target="_blank" class="floating-btn floating-line">
+            <svg viewBox="0 0 24 24"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.608.391.084.922.258 1.057.592.121.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967C23.02 14.667 24 12.633 24 10.304zm-15.387 3.57a.348.348 0 01-.349.349H5.253a.348.348 0 01-.349-.349V8.429a.348.348 0 01.349-.349h.687a.348.348 0 01.349.349v4.757h2.025a.348.348 0 01.349.349v.687zm2.127.349h-.687a.348.348 0 01-.349-.349V8.429a.348.348 0 01.349-.349h.687a.348.348 0 01.349.349v5.445a.348.348 0 01-.349.349zm5.575 0h-.687a.348.348 0 01-.278-.139l-2.475-3.345v3.135a.348.348 0 01-.349.349h-.687a.348.348 0 01-.349-.349V8.429a.348.348 0 01.349-.349h.687c.038 0 .074.009.107.026.01.005.018.011.027.017.011.008.022.014.032.023l.015.017c.006.007.013.012.018.019l2.458 3.321V8.429a.348.348 0 01.349-.349h.687a.348.348 0 01.349.349v5.445a.348.348 0 01-.349.349h.095zm3.727-4.14a.348.348 0 01-.349.349h-2.025v1.082h2.025a.348.348 0 01.349.349v.687a.348.348 0 01-.349.349h-3.061a.348.348 0 01-.349-.349V8.429a.348.348 0 01.349-.349h3.061a.348.348 0 01.349.349v.687a.348.348 0 01-.349.349h-2.025v1.082h2.025a.348.348 0 01.349.349v.687z"/></svg>
+        </a>
+    </div>
+
+    <!-- ===== LPH MENU MODAL V3 (inverted colors) ===== -->
+    <div class="lph-modal" id="lphModal" role="dialog" aria-hidden="true">
+        <div class="lph-modal-box">
+            
+            <div class="lph-header">
+                <div class="lph-header-banner">▲ ▼ ▲ ▼ ▲ ▼ ▲ ▼ ▲</div>
+                <button class="lph-close" id="lphClose" aria-label="Close">✕</button>
+                <div class="lph-progress"><div class="lph-progress-bar" data-bar="0"></div><div class="lph-progress-bar" data-bar="1"></div><div class="lph-progress-bar" data-bar="2"></div><div class="lph-progress-bar" data-bar="3"></div><div class="lph-progress-bar" data-bar="4"></div><div class="lph-progress-bar" data-bar="5"></div><div class="lph-progress-bar" data-bar="6"></div><div class="lph-progress-bar" data-bar="7"></div><div class="lph-progress-bar" data-bar="8"></div></div>
+                <div class="lph-header-top">
+                    <div class="lph-header-title-wrap">
+                        <div class="lph-header-title" data-i18n="menu_title">NOTRE MENU</div>
+                    </div>
+                </div>
+                <div class="lph-tabs" id="lphTabs"><div class="lph-tab" data-tab-idx="0" data-tab-key="plats" data-i18n="cat_plats">Nos Plats</div><div class="lph-tab" data-tab-idx="1" data-tab-key="burgers" data-i18n="cat_burgers">Nos Burgers</div><div class="lph-tab" data-tab-idx="2" data-tab-key="pates" data-i18n="cat_pates">Nos Pâtes</div><div class="lph-tab" data-tab-idx="3" data-tab-key="petite" data-i18n="cat_petite">Nos Snacks</div><div class="lph-tab" data-tab-idx="4" data-tab-key="desserts" data-i18n="cat_desserts">Nos Desserts</div><div class="lph-tab" data-tab-idx="5" data-tab-key="milkshakes" data-i18n="cat_milkshakes">Nos Milkshakes</div><div class="lph-tab" data-tab-idx="6" data-tab-key="smoothies" data-i18n="cat_smoothies">Nos Smoothies</div><div class="lph-tab" data-tab-idx="7" data-tab-key="jus" data-i18n="cat_jus">Nos Jus</div><div class="lph-tab" data-tab-idx="8" data-tab-key="softs" data-i18n="cat_softs">Nos Boissons</div></div>
+            </div>
+
+            <div class="lph-swipe" id="lphSwipe">
+                <div class="lph-track" id="lphTrack">
+                    <div class="lph-slide" data-slide="0" data-key="plats"><div class="lph-slide-title" data-i18n="cat_plats">Nos Plats</div><div class="lph-grid"><div class="lph-card" data-img="./Menu/optimized/placeholder.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/placeholder.webp" alt="Steak haché" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_plats_0">Steak haché</div>
+                            <div class="lph-card-price">190฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_plats_0">Steak haché</div>
+                        <div class="lph-back-desc" data-i18n="desc_plats_0">La dose quotidienne de protéines de Walter White. Simple, solide, sans compromis.</div>
+                        <div class="lph-back-price">190฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_10.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_10.webp" alt="Cordon bleu" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_plats_1">Cordon bleu</div>
+                            <div class="lph-card-price">200฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_plats_1">Cordon bleu</div>
+                        <div class="lph-back-desc" data-i18n="desc_plats_1">Croustillant comme un plan parfait de Mike Ehrmantraut. Jamais déçu.</div>
+                        <div class="lph-back-price">200฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_13.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_13.webp" alt="Escalope forestière" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_plats_2">Escalope forestière</div>
+                            <div class="lph-card-price">200฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_plats_2">Escalope forestière</div>
+                        <div class="lph-back-desc" data-i18n="desc_plats_2">Des champignons, oui — mais les bons. Zéro risque, 100% plaisir.</div>
+                        <div class="lph-back-price">200฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_03.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_03.webp" alt="Demi-poulet sauce verte" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_plats_3">Demi-poulet sauce verte</div>
+                            <div class="lph-card-price">230฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_plats_3">Demi-poulet sauce verte</div>
+                        <div class="lph-back-desc" data-i18n="desc_plats_3">Le best-seller de Gus Fring. Vert comme... disons, un coucher de soleil à Albuquerque.</div>
+                        <div class="lph-back-price">230฿</div>
+                    </div>
+                </div>
+            </div></div><div class="lph-sides"><div class="lph-sides-title" data-i18n="sides_title_plats">Accompagnements en supplément</div><div class="lph-sides-list"><div class="lph-side"><div class="lph-side-name" data-i18n="side_plats_0">Frites</div><div class="lph-side-price">80฿</div></div><div class="lph-side"><div class="lph-side-name" data-i18n="side_plats_1">Salade</div><div class="lph-side-price">55฿</div></div><div class="lph-side"><div class="lph-side-name" data-i18n="side_plats_2">Pâtes</div><div class="lph-side-price">60฿</div></div><div class="lph-side"><div class="lph-side-name" data-i18n="side_plats_3">Riz</div><div class="lph-side-price">60฿</div></div><div class="lph-side"><div class="lph-side-name" data-i18n="side_plats_4">Sauce champignons</div><div class="lph-side-price">60฿</div></div></div></div></div>
+<div class="lph-slide" data-slide="1" data-key="burgers"><div class="lph-slide-title" data-i18n="cat_burgers">Nos Burgers</div><div class="lph-grid"><div class="lph-card" data-img="./Menu/optimized/menu_24.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_24.webp" alt="Hamburger" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_burgers_0">Hamburger</div>
+                            <div class="lph-card-price">220฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_burgers_0">Hamburger</div>
+                        <div class="lph-back-desc" data-i18n="desc_burgers_0">Le classique intemporel. Solide comme l'empire d'Heisenberg.</div>
+                        <div class="lph-back-price">220฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_09.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_09.webp" alt="Chicken Burger" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_burgers_1">Chicken Burger</div>
+                            <div class="lph-card-price">220฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_burgers_1">Chicken Burger</div>
+                        <div class="lph-back-desc" data-i18n="desc_burgers_1">Signé Los Pollos Hermanos, bien sûr. La recette qui a tout changé.</div>
+                        <div class="lph-back-price">220฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_12.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_12.webp" alt="Wagyu Burger" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_burgers_2">Wagyu Burger</div>
+                            <div class="lph-card-price">240฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_burgers_2">Wagyu Burger</div>
+                        <div class="lph-back-desc" data-i18n="desc_burgers_2">Premium à 99,1% de pureté. Tu sais de quoi on parle.</div>
+                        <div class="lph-back-price">240฿</div>
+                    </div>
+                </div>
+            </div></div></div>
+<div class="lph-slide" data-slide="2" data-key="pates"><div class="lph-slide-title" data-i18n="cat_pates">Nos Pâtes</div><div class="lph-grid"><div class="lph-card" data-img="./Menu/optimized/menu_16.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_16.webp" alt="Bolognaise" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_pates_0">Bolognaise</div>
+                            <div class="lph-card-price">220฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_pates_0">Bolognaise</div>
+                        <div class="lph-back-desc" data-i18n="desc_pates_0">Rouge comme une mauvaise décision de Tuco. Mais tellement meilleur goût.</div>
+                        <div class="lph-back-price">220฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_22.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_22.webp" alt="Carbonara" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_pates_1">Carbonara</div>
+                            <div class="lph-card-price">230฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_pates_1">Carbonara</div>
+                        <div class="lph-back-desc" data-i18n="desc_pates_1">Crémeuse comme un plan sans faille signé Saul Goodman. « Better Call Saul ».</div>
+                        <div class="lph-back-price">230฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_26.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_26.webp" alt="Arrabiata" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_pates_2">Arrabiata</div>
+                            <div class="lph-card-price">200฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_pates_2">Arrabiata</div>
+                        <div class="lph-back-desc" data-i18n="desc_pates_2">Piquant comme Jesse en pleine engueulade. « Yeah, bitch! »</div>
+                        <div class="lph-back-price">200฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/placeholder.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/placeholder.webp" alt="Forestière" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_pates_3">Forestière</div>
+                            <div class="lph-card-price">200฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_pates_3">Forestière</div>
+                        <div class="lph-back-desc" data-i18n="desc_pates_3">Champignons doux et sûrs. Promis, rien à voir avec le labo.</div>
+                        <div class="lph-back-price">200฿</div>
+                    </div>
+                </div>
+            </div></div></div>
+<div class="lph-slide" data-slide="3" data-key="petite"><div class="lph-slide-title" data-i18n="cat_petite">Nos Snacks</div><div class="lph-grid"><div class="lph-card" data-img="./Menu/optimized/menu_01.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_01.webp" alt="Frites" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_petite_0">Frites</div>
+                            <div class="lph-card-price">80฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_petite_0">Frites</div>
+                        <div class="lph-back-desc" data-i18n="desc_petite_0">Parfaites pour une réunion discrète au Crossroads Motel.</div>
+                        <div class="lph-back-price">80฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_07.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_07.webp" alt="Wings (x6)" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_petite_1">Wings (x6)</div>
+                            <div class="lph-card-price">100฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_petite_1">Wings (x6)</div>
+                        <div class="lph-back-desc" data-i18n="desc_petite_1">Six ailes croustillantes. Aussi addictives que l'empire Madrigal.</div>
+                        <div class="lph-back-price">100฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_15.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_15.webp" alt="Nuggets (x6)" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_petite_2">Nuggets (x6)</div>
+                            <div class="lph-card-price">90฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_petite_2">Nuggets (x6)</div>
+                        <div class="lph-back-desc" data-i18n="desc_petite_2">Los Pollos Hermanos, évidemment. C'est dans le nom.</div>
+                        <div class="lph-back-price">90฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_17.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_17.webp" alt="Tenders (x6)" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_petite_3">Tenders (x6)</div>
+                            <div class="lph-card-price">100฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_petite_3">Tenders (x6)</div>
+                        <div class="lph-back-desc" data-i18n="desc_petite_3">Tendres comme le cœur de Jesse pour Brock.</div>
+                        <div class="lph-back-price">100฿</div>
+                    </div>
+                </div>
+            </div></div></div>
+<div class="lph-slide" data-slide="4" data-key="desserts"><div class="lph-slide-title" data-i18n="cat_desserts">Nos Desserts</div><div class="lph-grid"><div class="lph-card" data-img="./Menu/optimized/placeholder.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/placeholder.webp" alt="Tiramisu" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_desserts_0">Tiramisu</div>
+                            <div class="lph-card-price">160฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_desserts_0">Tiramisu</div>
+                        <div class="lph-back-desc" data-i18n="desc_desserts_0">Italien, crémeux, mystérieux. Comme Lalo Salamanca.</div>
+                        <div class="lph-back-price">160฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/placeholder.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/placeholder.webp" alt="Cheesecake" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_desserts_1">Cheesecake</div>
+                            <div class="lph-card-price">140฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_desserts_1">Cheesecake</div>
+                        <div class="lph-back-desc" data-i18n="desc_desserts_1">Solide et rassurant comme un alibi de Saul. Tu vas adorer.</div>
+                        <div class="lph-back-price">140฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/placeholder.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/placeholder.webp" alt="Fondant" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_desserts_2">Fondant</div>
+                            <div class="lph-card-price">130฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_desserts_2">Fondant</div>
+                        <div class="lph-back-desc" data-i18n="desc_desserts_2">Chocolat coulant. Aussi lisse qu'une opération bien huilée.</div>
+                        <div class="lph-back-price">130฿</div>
+                    </div>
+                </div>
+            </div></div></div>
+<div class="lph-slide" data-slide="5" data-key="milkshakes"><div class="lph-slide-title" data-i18n="cat_milkshakes">Nos Milkshakes</div><div class="lph-grid"><div class="lph-card" data-img="./Menu/optimized/menu_05.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_05.webp" alt="Fraise" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_milkshakes_0">Fraise</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_milkshakes_0">Fraise</div>
+                        <div class="lph-back-desc" data-i18n="desc_milkshakes_0">Rose comme l'ours en peluche qui a tout changé.</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_11.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_11.webp" alt="Banane" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_milkshakes_1">Banane</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_milkshakes_1">Banane</div>
+                        <div class="lph-back-desc" data-i18n="desc_milkshakes_1">Doux et nostalgique comme un souvenir de Skyler.</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_25.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_25.webp" alt="Chocolat" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_milkshakes_2">Chocolat</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_milkshakes_2">Chocolat</div>
+                        <div class="lph-back-desc" data-i18n="desc_milkshakes_2">Noir comme le chapeau d'Heisenberg. Respect.</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_14.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_14.webp" alt="Fruits rouges" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_milkshakes_3">Fruits rouges</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_milkshakes_3">Fruits rouges</div>
+                        <div class="lph-back-desc" data-i18n="desc_milkshakes_3">Rouge baie — pas rouge sang, promis.</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_04.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_04.webp" alt="Vanille spéculos" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_milkshakes_4">Vanille spéculos</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_milkshakes_4">Vanille spéculos</div>
+                        <div class="lph-back-desc" data-i18n="desc_milkshakes_4">Sucré et insoupçonné. Exactement comme Walt avant saison 1.</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div></div></div>
+<div class="lph-slide" data-slide="6" data-key="smoothies"><div class="lph-slide-title" data-i18n="cat_smoothies">Nos Smoothies</div><div class="lph-grid"><div class="lph-card" data-img="./Menu/optimized/menu_02.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_02.webp" alt="Kiwi" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_smoothies_0">Kiwi</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_smoothies_0">Kiwi</div>
+                        <div class="lph-back-desc" data-i18n="desc_smoothies_0">Vert fluo. Inspiration directe du labo (la version saine).</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_19.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_19.webp" alt="Mangue" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_smoothies_1">Mangue</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_smoothies_1">Mangue</div>
+                        <div class="lph-back-desc" data-i18n="desc_smoothies_1">Jaune Los Pollos. La couleur officielle de la maison.</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_21.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_21.webp" alt="Fraise" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_smoothies_2">Fraise</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_smoothies_2">Fraise</div>
+                        <div class="lph-back-desc" data-i18n="desc_smoothies_2">Pleine vitamines, zéro additif douteux. Garanti.</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_23.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_23.webp" alt="Orange" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_smoothies_3">Orange</div>
+                            <div class="lph-card-price">70฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_smoothies_3">Orange</div>
+                        <div class="lph-back-desc" data-i18n="desc_smoothies_3">L'agrume qui donne du peps à Jesse. « Science, bitch! »</div>
+                        <div class="lph-back-price">70฿</div>
+                    </div>
+                </div>
+            </div></div></div>
+<div class="lph-slide" data-slide="7" data-key="jus"><div class="lph-slide-title" data-i18n="cat_jus">Nos Jus</div><div class="lph-grid"><div class="lph-card" data-img="./Menu/optimized/menu_08.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_08.webp" alt="Pomme" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_jus_0">Pomme</div>
+                            <div class="lph-card-price">65฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_jus_0">Pomme</div>
+                        <div class="lph-back-desc" data-i18n="desc_jus_0">Classique et honnête. Comme Hank Schrader un dimanche.</div>
+                        <div class="lph-back-price">65฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_18.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_18.webp" alt="Orange" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_jus_1">Orange</div>
+                            <div class="lph-card-price">65฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_jus_1">Orange</div>
+                        <div class="lph-back-desc" data-i18n="desc_jus_1">Full vitamines pour tenir éveillé pendant les nuits blanches.</div>
+                        <div class="lph-back-price">65฿</div>
+                    </div>
+                </div>
+            </div><div class="lph-card" data-img="./Menu/optimized/menu_20.webp">
+                <div class="lph-card-inner">
+                    <div class="lph-face lph-face-front">
+                        <img class="lph-card-img" src="./Menu/optimized/menu_20.webp" alt="Ananas" loading="lazy">
+                        <div class="lph-card-front-body">
+                            <div class="lph-card-name" data-i18n="item_jus_2">Ananas</div>
+                            <div class="lph-card-price">65฿</div>
+                        </div>
+                    </div>
+                    <div class="lph-face lph-face-back">
+                        <div class="lph-back-hint">◆ INFO</div>
+                        <div class="lph-back-name" data-i18n="item_jus_2">Ananas</div>
+                        <div class="lph-back-desc" data-i18n="desc_jus_2">Exotique comme une cavale au Mexique.</div>
+                        <div class="lph-back-price">65฿</div>
+                    </div>
+                </div>
+            </div></div></div>
+<div class="lph-slide" data-slide="8" data-key="softs"><div class="lph-slide-title" data-i18n="cat_softs">Nos Boissons</div><div class="lph-softs-list"><div class="lph-soft"><div class="lph-soft-name" data-i18n="item_softs_0">Coca-Cola</div><div class="lph-soft-price">40฿</div></div><div class="lph-soft"><div class="lph-soft-name" data-i18n="item_softs_1">Coca-Cola Zero</div><div class="lph-soft-price">40฿</div></div><div class="lph-soft"><div class="lph-soft-name" data-i18n="item_softs_2">Ice Tea</div><div class="lph-soft-price">40฿</div></div><div class="lph-soft"><div class="lph-soft-name" data-i18n="item_softs_3">Fanta</div><div class="lph-soft-price">40฿</div></div><div class="lph-soft"><div class="lph-soft-name" data-i18n="item_softs_4">Eau minérale</div><div class="lph-soft-price">40฿</div></div><div class="lph-soft"><div class="lph-soft-name" data-i18n="item_softs_5">Eau pétillante</div><div class="lph-soft-price">40฿</div></div></div></div>
+                </div>
+                <div class="lph-swipe-hint" data-i18n="swipe_hint">← SWIPE →</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function(){
+        var TABS=["plats","burgers","pates","petite","desserts","milkshakes","smoothies","jus","softs"];
+        var modal=document.getElementById('lphModal');
+        var track=document.getElementById('lphTrack');
+        var swipe=document.getElementById('lphSwipe');
+        var closeBtn=document.getElementById('lphClose');
+        var tabsBar=document.getElementById('lphTabs');
+        var tabEls=document.querySelectorAll('.lph-tab');
+        var bars=document.querySelectorAll('.lph-progress-bar');
+        var slides=document.querySelectorAll('.lph-slide');
+        var current=0;
+
+        function openModal(e){
+            if(e){e.preventDefault();e.stopPropagation();}
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden','false');
+            document.body.classList.add('lph-modal-open');
+            goTo(0,true);
+            setTimeout(function(){revealCards(slides[0]);},60);
+        }
+        function closeModal(){
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden','true');
+            document.body.classList.remove('lph-modal-open');
+        }
+        function updateHeader(){
+            for(var i=0;i<tabEls.length;i++){
+                if(i===current){
+                    tabEls[i].classList.add('active');
+                    // Auto-scroll the active tab into view (centered)
+                    try{
+                        var t=tabEls[i];
+                        var target=t.offsetLeft-(tabsBar.clientWidth/2)+(t.offsetWidth/2);
+                        tabsBar.scrollTo({left:target,behavior:'smooth'});
+                    }catch(e){}
+                } else {
+                    tabEls[i].classList.remove('active');
+                }
+            }
+            for(var j=0;j<bars.length;j++){
+                bars[j].classList.remove('active','done');
+                if(j<current)bars[j].classList.add('done');
+                else if(j===current)bars[j].classList.add('active');
+            }
+        }
+        function goTo(idx,instant){
+            if(idx<0)idx=0;
+            if(idx>=TABS.length)idx=TABS.length-1;
+            current=idx;
+            if(instant){track.style.transition='none';}
+            track.style.transform='translateX('+(-idx*100)+'%)';
+            if(instant){void track.offsetWidth;track.style.transition='';}
+            updateHeader();
+            if(slides[current])slides[current].scrollTop=0;
+            document.querySelectorAll('.lph-card.flipped').forEach(function(c){c.classList.remove('flipped');});
+            setTimeout(function(){revealCards(slides[current]);},instant?0:360);
+        }
+        function revealCards(slide){
+            if(!slide)return;
+            var items=slide.querySelectorAll('.lph-card,.lph-soft');
+            items.forEach(function(c){c.classList.remove('revealed');});
+            items.forEach(function(c,i){
+                setTimeout(function(){c.classList.add('revealed');},80+i*65);
+            });
+        }
+
+        document.querySelectorAll('.btn-menu-hero').forEach(function(b){b.addEventListener('click',openModal);});
+        closeBtn.addEventListener('click',closeModal);
+        tabEls.forEach(function(tab){
+            tab.addEventListener('click',function(ev){
+                ev.stopPropagation();
+                var idx=parseInt(this.getAttribute('data-tab-idx'),10);
+                if(!isNaN(idx))goTo(idx);
+            });
+        });
+        document.addEventListener('keydown',function(e){
+            if(!modal.classList.contains('open'))return;
+            if(e.key==='Escape')closeModal();
+            else if(e.key==='ArrowRight')goTo(current+1);
+            else if(e.key==='ArrowLeft')goTo(current-1);
+        });
+
+        document.querySelectorAll('.lph-card').forEach(function(card){
+            card.addEventListener('click',function(ev){
+                ev.stopPropagation();
+                this.classList.toggle('flipped');
+            });
+        });
+
+        var touchStartX=0,touchStartY=0,touchDX=0,touchDY=0,swiping=false,scrolling=false;
+        swipe.addEventListener('touchstart',function(e){
+            touchStartX=e.touches[0].clientX;
+            touchStartY=e.touches[0].clientY;
+            touchDX=0;touchDY=0;swiping=false;scrolling=false;
+        },{passive:true});
+        swipe.addEventListener('touchmove',function(e){
+            touchDX=e.touches[0].clientX-touchStartX;
+            touchDY=e.touches[0].clientY-touchStartY;
+            if(!swiping && !scrolling){
+                if(Math.abs(touchDX)>12 && Math.abs(touchDX)>Math.abs(touchDY)*1.3){
+                    swiping=true;
+                } else if(Math.abs(touchDY)>12){
+                    scrolling=true;
+                }
+            }
+        },{passive:true});
+        swipe.addEventListener('touchend',function(){
+            if(swiping && Math.abs(touchDX)>55){
+                if(touchDX<0)goTo(current+1);
+                else goTo(current-1);
+            }
+            touchDX=0;touchDY=0;swiping=false;scrolling=false;
+        });
+    })();
+    </script>
+
+</body>
+</html>
